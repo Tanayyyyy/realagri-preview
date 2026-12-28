@@ -671,10 +671,7 @@
     flex-wrap: wrap;
     gap: 12px;
     width: 100%;
-    margin-bottom: 16px;
-  }
-  @media (min-width: 640px) {
-    .hero-ctas { margin-bottom: 28px; }
+    margin-bottom: 0;
   }
   .btn {
     display: inline-flex;
@@ -728,35 +725,6 @@
     height: 36px;
     padding: 0 12px;
     font-size: 13px;
-  }
-
-  .trust-strip {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: 100%;
-    background: var(--slate-elev);
-    border: 1px solid var(--slate-line);
-    border-radius: 10px;
-    overflow: hidden;
-  }
-  .trust-cell {
-    padding: 12px 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    border-right: 1px solid var(--slate-line);
-  }
-  .trust-cell:last-child { border-right: 0; }
-  .trust-k {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--gold);
-    font-weight: 500;
-  }
-  .trust-v {
-    font-size: 12px;
-    color: var(--dark-sec);
-    line-height: 1.3;
   }
 
   /* Hero Editorial Visual Frame (Option A — Editorial Sunrise Woodcut) */
@@ -944,7 +912,6 @@
     .hero-grid { gap: 16px; }
     .hero-sub { margin-bottom: 12px; }
     .hero-ctas { margin-bottom: 12px; }
-    .trust-cell { padding: 9px 10px; }
     .ed-cell { padding: 9px 10px; }
   }
 
@@ -1526,6 +1493,11 @@
     color: var(--ink);
     line-height: 1.2;
     font-variant-numeric: tabular-nums;
+  }
+  .rate-val.rate-quote {
+    font-size: 16px;
+    color: var(--gold-dark);
+    padding-top: 2px;
   }
   .rate-sub {
     font-size: 12px;
@@ -2178,7 +2150,6 @@
   .hero-copy .hero-title { animation: rapRise 380ms var(--ease) 45ms both; }
   .hero-copy .hero-sub { animation: rapRise 380ms var(--ease) 90ms both; }
   .hero-copy .hero-ctas { animation: rapRise 380ms var(--ease) 135ms both; }
-  .hero-copy .trust-strip { animation: rapRise 380ms var(--ease) 180ms both; }
   .hero-editorial-svg {
     animation: rapPhotoSettle 520ms var(--ease) 90ms backwards;
   }
@@ -2188,7 +2159,6 @@
     :root:not([data-motion="force"]) .hero-copy .hero-title,
     :root:not([data-motion="force"]) .hero-copy .hero-sub,
     :root:not([data-motion="force"]) .hero-copy .hero-ctas,
-    :root:not([data-motion="force"]) .hero-copy .trust-strip,
     :root:not([data-motion="force"]) .hero-editorial-svg,
     :root:not([data-motion="force"]) .hero-editorial-meta,
     :root:not([data-motion="force"]) .ref-check-path,
@@ -2347,20 +2317,6 @@
           <div class="hero-ctas">
             <a class="btn btn-gold" href="#catalog" data-i18n="hero_cta_primary">Browse catalog</a>
             <a class="btn btn-slate" href="#dealer" data-i18n="hero_cta_secondary">Become a dealer</a>
-          </div>
-          <div class="trust-strip" role="list" aria-label="Compliance standards">
-            <div class="trust-cell" role="listitem">
-              <span class="trust-k">FCO 1985</span>
-              <span class="trust-v" data-i18n="trust_fco">Bio-fertilizer grade</span>
-            </div>
-            <div class="trust-cell" role="listitem">
-              <span class="trust-k">CIBRC</span>
-              <span class="trust-v" data-i18n="trust_cibrc">Registered actives</span>
-            </div>
-            <div class="trust-cell" role="listitem">
-              <span class="trust-k">ISO 9001</span>
-              <span class="trust-v" data-i18n="trust_iso">Batch quality control</span>
-            </div>
           </div>
           <button type="button" class="rm-override-btn" id="btn-enable-motion" data-i18n="rm_enable_motion">
             Reduce Motion is on · Play preview animations
@@ -2705,9 +2661,9 @@
       </div>
       <div class="rap-container">
         <div class="section-head">
-          <p class="eyebrow" data-i18n="cat_eyebrow">Wholesale rate ledger</p>
+          <p class="eyebrow" data-i18n="cat_eyebrow">Wholesale catalog</p>
           <h2 class="section-title serif" data-i18n="cat_title">Formulation catalog and case MOQ</h2>
-          <p class="section-desc" data-i18n="cat_desc">Filter by product line or Madhya Pradesh crop to inspect indicative MRP, pack variants, and recommended acreage dosage. Net dealer rates are shared via WhatsApp draft.</p>
+          <p class="section-desc" data-i18n="cat_desc">Filter by product line or Madhya Pradesh crop to view pack sizes, case MOQ, and recommended acreage dosage. Add items to request a bulk quote on WhatsApp.</p>
         </div>
 
         <div class="filter-panel">
@@ -2807,16 +2763,16 @@
         <div class="dealer-terms">
           <div class="section-head" style="margin-bottom:0">
             <p class="eyebrow" data-i18n="dealer_eyebrow">Distributor onboarding</p>
-            <h2 class="section-title serif" data-i18n="dealer_title">Become an authorized MP dealer</h2>
-            <p class="section-desc" data-i18n="dealer_desc">Apply for bulk wholesale dispatch terms across Madhya Pradesh districts. Applications generate an instant reference ID with no login required.</p>
+            <h2 class="section-title serif" data-i18n="dealer_title">Become a Madhya Pradesh distributor</h2>
+            <p class="section-desc" data-i18n="dealer_desc">Share your name and location to reach us on WhatsApp. Our team follows up offline with territory supply and wholesale terms.</p>
           </div>
 
           <ul class="term-list">
             <li class="term-item">
               <svg class="ico ico-lg term-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
               <div>
-                <p class="term-title" data-i18n="term1_t">Valid trade licensing</p>
-                <p class="term-desc" data-i18n="term1_d">Active pesticide or fertilizer retail/wholesale license and GSTIN verified during dispatch onboarding.</p>
+                <p class="term-title" data-i18n="term1_t">Simple 2-field inquiry</p>
+                <p class="term-desc" data-i18n="term1_d">No long paperwork online. Share your name and location on WhatsApp and our team reaches out offline.</p>
               </div>
             </li>
             <li class="term-item">
@@ -2829,8 +2785,8 @@
             <li class="term-item">
               <svg class="ico ico-lg term-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
               <div>
-                <p class="term-title" data-i18n="term3_t">WhatsApp rate confirmation</p>
-                <p class="term-desc" data-i18n="term3_d">No automated email spam. Receive your RAP-D reference ID and send your draft directly to our dispatch desk.</p>
+                <p class="term-title" data-i18n="term3_t">Direct offline follow-up</p>
+                <p class="term-desc" data-i18n="term3_d">No automated email spam. Get an instant RAP-D reference ID and connect directly with our wholesale desk.</p>
               </div>
             </li>
           </ul>
@@ -2840,57 +2796,24 @@
 
         <div class="form-card" id="dealer-form-card">
           <form id="dealer-form" class="form-grid" novalidate>
-            <div class="form-grid form-grid-2">
-              <div class="field">
-                <label for="d-firm"><span data-i18n="f_firm">Firm / Agro-kendra name</span> <span class="req-mark">*</span></label>
-                <input id="d-firm" class="input" type="text" required autocomplete="organization">
-                <span class="field-err" id="err-d-firm" hidden></span>
-              </div>
-              <div class="field">
-                <label for="d-owner"><span data-i18n="f_proprietor">Proprietor name</span> <span class="req-mark">*</span></label>
-                <input id="d-owner" class="input" type="text" required autocomplete="name">
-                <span class="field-err" id="err-d-owner" hidden></span>
-              </div>
+            <div class="field">
+              <label for="d-name"><span data-i18n="f_your_name">Your name</span> <span class="req-mark">*</span></label>
+              <input id="d-name" class="input" type="text" required autocomplete="name" placeholder="Name or firm name">
+              <span class="field-err" id="err-d-name" hidden></span>
             </div>
-
-            <div class="form-grid form-grid-2">
-              <div class="field">
-                <label for="d-phone"><span data-i18n="f_phone">Mobile / WhatsApp number</span> <span class="req-mark">*</span></label>
-                <input id="d-phone" class="input tabular" type="tel" inputmode="numeric" maxlength="10" placeholder="9826000000" required autocomplete="tel">
-                <span class="field-err" id="err-d-phone" hidden></span>
-              </div>
-              <div class="field">
-                <label for="d-type"><span data-i18n="f_btype">Business type</span> <span class="req-mark">*</span></label>
-                <select id="d-type" class="select"></select>
-              </div>
-            </div>
-
-            <div class="form-grid form-grid-2">
-              <div class="field">
-                <label for="d-district"><span data-i18n="f_district">MP district</span> <span class="req-mark">*</span></label>
-                <select id="d-district" class="select"></select>
-                <span class="field-err" id="err-d-district" hidden></span>
-              </div>
-              <div class="field">
-                <label for="d-tehsil"><span data-i18n="f_tehsil">Tehsil / Mandi town</span> <span class="req-mark">*</span></label>
-                <input id="d-tehsil" class="input" type="text" required>
-                <span class="field-err" id="err-d-tehsil" hidden></span>
-              </div>
-            </div>
-
-            <fieldset class="check-fieldset">
-              <legend data-i18n="f_lines">Product lines of interest</legend>
-              <div class="check-grid" id="d-lines-wrap"></div>
-            </fieldset>
 
             <div class="field">
-              <label for="d-license" data-i18n="f_license">GSTIN or dealer license number (optional)</label>
-              <input id="d-license" class="input mono" type="text" autocomplete="off">
+              <label for="d-location"><span data-i18n="f_location">Location (District / Town)</span> <span class="req-mark">*</span></label>
+              <input id="d-location" class="input" type="text" required autocomplete="address-level2" placeholder="e.g. Indore, Dewas, Ujjain">
+              <span class="field-err" id="err-d-location" hidden></span>
             </div>
 
             <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; padding-top:4px;">
-              <button type="submit" class="btn btn-leaf" data-i18n="dealer_submit">Generate dealer application</button>
-              <span class="field-hint" data-i18n="dealer_hint">Assigns a RAP-D reference ID</span>
+              <button type="submit" class="btn btn-wa">
+                <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span data-i18n="dealer_submit">Continue on WhatsApp</span>
+              </button>
+              <span class="field-hint" data-i18n="dealer_hint">Generates a RAP-D ID and prepares your WhatsApp draft</span>
             </div>
           </form>
 
@@ -2924,8 +2847,8 @@
           <p class="footer-text" data-i18n="footer_about">Wholesale B2B supplier of bio-fertilizers, bio-pesticides, crop pesticides, and plant growth regulators across Madhya Pradesh. Backed by 35+ years of agricultural experience.</p>
         </div>
         <div>
-          <p class="footer-heading" data-i18n="footer_compliance_h">Compliance & dispatch</p>
-          <p class="footer-text" data-i18n="footer_compliance_d">FCO 1985, CIBRC registered formulations, and ISO 9001 batch quality records. Wholesale dispatch desk open Monday to Saturday, 9:30 AM to 6:30 PM IST.</p>
+          <p class="footer-heading" data-i18n="footer_dispatch_h">Wholesale dispatch</p>
+          <p class="footer-text" id="footer-dispatch-text" data-i18n="footer_dispatch_d">Case-level B2B supply across Madhya Pradesh districts. Dispatch desk open Monday to Saturday, 9:30 AM to 6:30 PM IST.</p>
         </div>
         <div>
           <p class="footer-heading" data-i18n="footer_contact_h">Direct wholesale desk</p>
@@ -2942,7 +2865,7 @@
       <div class="footer-bottom">
         <span data-i18n="footer_copy">RealAgriProducts · 100% B2B bulk wholesale · Madhya Pradesh, India</span>
         <span style="display:inline-flex; align-items:center; gap:14px; flex-wrap:wrap;">
-          <span data-i18n="footer_note">Indicative MRP only — net dealer rates confirmed via WhatsApp</span>
+          <span data-i18n="footer_note">Wholesale rates shared on request via WhatsApp</span>
           <a class="footer-admin-link" href="./admin.html">Staff admin</a>
         </span>
       </div>
@@ -3933,18 +3856,15 @@ var HL = (() => {
       hero_sub: "Direct B2B wholesale supply of bio-fertilizers, bio-pesticides, crop pesticides, and plant growth regulators for distributors and agro-kendras across MP",
       hero_cta_primary: "Browse catalog",
       hero_cta_secondary: "Become a dealer",
-      trust_fco: "Bio-fertilizer grade",
-      trust_cibrc: "Registered actives",
-      trust_iso: "Batch quality control",
       ed_1k: "4 lines",
       ed_1v: "Bio & crop inputs",
       ed_2k: "Case MOQ",
       ed_2v: "Factory-direct lots",
       ed_3k: "100% B2B",
       ed_3v: "MP district dispatch",
-      cat_eyebrow: "Wholesale rate ledger",
+      cat_eyebrow: "Wholesale catalog",
       cat_title: "Formulation catalog and case MOQ",
-      cat_desc: "Filter by product line or Madhya Pradesh crop to inspect indicative MRP, pack variants, and recommended acreage dosage. Net dealer rates are shared via WhatsApp draft.",
+      cat_desc: "Filter by product line or Madhya Pradesh crop to view pack sizes, case MOQ, and recommended acreage dosage. Add items to request a bulk quote on WhatsApp.",
       search_label: "Search formulations",
       search_placeholder: "Search",
       filter_crop_label: "Crop",
@@ -3955,50 +3875,49 @@ var HL = (() => {
       stock_in: "In stock",
       stock_seasonal: "Seasonal",
       stock_out: "Out of stock",
-      rate_mrp: "Indicative MRP",
       rate_moq: "Case MOQ",
-      per_unit: "per unit",
+      rate_quote_label: "Wholesale rate",
+      rate_quote_val: "On quote",
+      rate_quote_sub: "Confirmed on WhatsApp",
       add_quote: "Add to quote",
       cases_unit: "cases",
       case_unit: "case",
+      units_unit: "units",
       view_basket: "View basket",
       no_results: "No formulations match your current filter.",
       showing_prefix: "Showing",
       showing_of: "of",
       showing_suffix: "formulations",
       dealer_eyebrow: "Distributor onboarding",
-      dealer_title: "Become an authorized MP dealer",
-      dealer_desc: "Apply for bulk wholesale dispatch terms across Madhya Pradesh districts. Applications generate an instant reference ID with no login required.",
-      term1_t: "Valid trade licensing",
-      term1_d: "Active pesticide or fertilizer retail/wholesale license and GSTIN verified during dispatch onboarding.",
+      dealer_title: "Become a Madhya Pradesh distributor",
+      dealer_desc: "Share your name and location to reach us on WhatsApp. Our team follows up offline with territory supply and wholesale terms.",
+      term1_t: "Simple 2-field inquiry",
+      term1_d: "No long paperwork online. Share your name and location on WhatsApp and our team reaches out offline.",
       term2_t: "Factory-to-mandi bulk lots",
       term2_d: "Case-level MOQ supply backed by 35+ years of agricultural formulation experience in central India.",
-      term3_t: "WhatsApp rate confirmation",
-      term3_d: "No automated email spam. Receive your RAP-D reference ID and send your draft directly to our dispatch desk.",
+      term3_t: "Direct offline follow-up",
+      term3_d: "No automated email spam. Get an instant RAP-D reference ID and connect directly with our wholesale desk.",
       dealer_privacy: "Dealer and territory records remain strictly confidential. We do not publish existing partner names or a public dealer map.",
       f_firm: "Firm / Agro-kendra name",
-      f_proprietor: "Proprietor name",
       f_contact: "Contact name",
+      f_your_name: "Your name",
+      f_your_name_ph: "Name or firm name",
+      f_location: "Location (District / Town)",
+      f_location_ph: "e.g. Indore, Dewas, Ujjain",
       f_phone: "Mobile / WhatsApp number",
-      f_btype: "Business type",
       f_district: "MP district",
       f_tehsil: "Tehsil / Mandi town",
-      f_lines: "Product lines of interest",
-      f_license: "GSTIN or dealer license number (optional)",
       f_notes: "Dispatch notes (optional)",
-      dealer_submit: "Generate dealer application",
-      dealer_hint: "Assigns a RAP-D reference ID",
+      dealer_submit: "Continue on WhatsApp",
+      dealer_hint: "Generates a RAP-D ID and prepares your WhatsApp draft",
       select_district: "Select district",
-      btype_dist: "Wholesale distributor",
-      btype_retail: "Retail agro-kendra",
-      btype_fpo: "FPO / Cooperative",
       footer_about: "Wholesale B2B supplier of bio-fertilizers, bio-pesticides, crop pesticides, and plant growth regulators across Madhya Pradesh. Backed by 35+ years of agricultural experience.",
-      footer_compliance_h: "Compliance & dispatch",
-      footer_compliance_d: "FCO 1985, CIBRC registered formulations, and ISO 9001 batch quality records. Wholesale dispatch desk open Monday to Saturday, 9:30 AM to 6:30 PM IST.",
+      footer_dispatch_h: "Wholesale dispatch",
+      footer_dispatch_d: "Case-level B2B supply across Madhya Pradesh districts. Dispatch desk open Monday to Saturday, 9:30 AM to 6:30 PM IST.",
       footer_contact_h: "Direct wholesale desk",
       footer_wa: "WhatsApp dispatch desk",
       footer_copy: "RealAgriProducts · 100% B2B bulk wholesale · Madhya Pradesh, India",
-      footer_note: "Indicative MRP only — net dealer rates confirmed via WhatsApp",
+      footer_note: "Wholesale rates shared on request via WhatsApp",
       rm_enable_motion: "Reduce Motion is on · Play preview animations",
       mb_call: "Call",
       drawer_title: "Quote basket",
@@ -4010,8 +3929,7 @@ var HL = (() => {
       sum_lines: "SKUs selected",
       sum_cases: "Total cases",
       sum_units: "Total units",
-      sum_mrp: "Indicative MRP total",
-      sum_disclaimer: "Indicative MRP only. Net wholesale dealer rates and freight are confirmed on WhatsApp.",
+      sum_disclaimer: "Wholesale dealer rates and dispatch freight are confirmed directly on WhatsApp.",
       remove: "Remove",
       ref_label: "Reference ID",
       wa_open_quote: "Open in WhatsApp",
@@ -4019,11 +3937,11 @@ var HL = (() => {
       copy_draft: "Copy draft",
       copied: "Copied",
       new_quote: "Start new quote",
-      new_dealer: "Submit another application",
+      new_dealer: "Submit another inquiry",
       confirm_q_head: "Quote draft ready",
-      confirm_d_head: "Dealer application recorded",
+      confirm_d_head: "Distributor inquiry ready",
       confirm_q_note: "Saved locally in this prototype. Tap below to open your pre-filled WhatsApp draft.",
-      confirm_d_note: "Saved locally in this prototype. Optionally share the summary on WhatsApp with our onboarding desk.",
+      confirm_d_note: "Saved locally in this prototype. Send the draft on WhatsApp and our team will reach out offline.",
       err_req: "This field is required",
       err_phone: "Enter a valid 10-digit Indian mobile number",
       err_dist: "Select a Madhya Pradesh district",
@@ -4044,18 +3962,15 @@ var HL = (() => {
       hero_sub: "बायो-फर्टिलाइज़र, बायो-पेस्टीसाइड, कीटनाशक और प्लांट ग्रोथ रेगुलेटर की सीधी B2B थोक आपूर्ति",
       hero_cta_primary: "कैटलॉग देखें",
       hero_cta_secondary: "डीलर बनें",
-      trust_fco: "बायो-फर्टिलाइज़र ग्रेड",
-      trust_cibrc: "पंजीकृत फॉर्मूलेशन",
-      trust_iso: "बैच गुणवत्ता जांच",
       ed_1k: "4 श्रेणियाँ",
       ed_1v: "जैव व फसल इनपुट",
       ed_2k: "केस MOQ",
       ed_2v: "सीधी फैक्ट्री आपूर्ति",
       ed_3k: "100% B2B",
       ed_3v: "म.प्र. जिला डिस्पैच",
-      cat_eyebrow: "थोक दर विवरण",
+      cat_eyebrow: "थोक उत्पाद सूची",
       cat_title: "उत्पाद कैटलॉग और केस MOQ",
-      cat_desc: "उत्पाद श्रेणी या मध्य प्रदेश की फसल चुनकर सांकेतिक MRP, पैक वेरिएंट और एकड़ अनुसार खुराक देखें। शुद्ध डीलर दर WhatsApp ड्राफ्ट पर साझा की जाती है।",
+      cat_desc: "उत्पाद श्रेणी या मध्य प्रदेश की फसल चुनकर पैक आकार, केस MOQ और एकड़ अनुसार खुराक देखें। थोक दर जानने के लिए कोट में जोड़ें और WhatsApp पर भेजें।",
       search_label: "उत्पाद खोजें",
       search_placeholder: "खोजें",
       filter_crop_label: "फसल",
@@ -4066,50 +3981,49 @@ var HL = (() => {
       stock_in: "स्टॉक में",
       stock_seasonal: "मौसमी",
       stock_out: "स्टॉक समाप्त",
-      rate_mrp: "सांकेतिक MRP",
       rate_moq: "केस MOQ",
-      per_unit: "प्रति इकाई",
+      rate_quote_label: "थोक दर",
+      rate_quote_val: "कोट पर",
+      rate_quote_sub: "WhatsApp पर दर जानें",
       add_quote: "कोट में जोड़ें",
       cases_unit: "केस",
       case_unit: "केस",
+      units_unit: "इकाइयाँ",
       view_basket: "बास्केट देखें",
       no_results: "वर्तमान फिल्टर से कोई उत्पाद मेल नहीं खाता।",
       showing_prefix: "दिखा रहे हैं",
       showing_of: "में से",
       showing_suffix: "उत्पाद",
       dealer_eyebrow: "वितरक पंजीकरण",
-      dealer_title: "मध्य प्रदेश के अधिकृत डीलर बनें",
-      dealer_desc: "मध्य प्रदेश के जिलों में थोक डिस्पैच शर्तों के लिए आवेदन करें। बिना लॉगिन के तुरंत रेफरेंस आईडी प्राप्त करें।",
-      term1_t: "वैध व्यापार लाइसेंस",
-      term1_d: "ऑनबोर्डिंग के दौरान सक्रिय कीटनाशक या उर्वरक लाइसेंस और GSTIN का सत्यापन किया जाता है।",
+      dealer_title: "मध्य प्रदेश के वितरक बनें",
+      dealer_desc: "WhatsApp पर जुड़ने के लिए केवल अपना नाम और स्थान साझा करें। हमारी टीम ऑफलाइन संपर्क कर क्षेत्र और थोक शर्तों पर बात करेगी।",
+      term1_t: "आसान 2-जानकारी आवेदन",
+      term1_d: "ऑनलाइन कोई लंबा फॉर्म नहीं। बस अपना नाम और स्थान WhatsApp पर भेजें, हमारी टीम ऑफलाइन संपर्क करेगी।",
       term2_t: "फैक्ट्री से मंडी थोक लॉट",
       term2_d: "मध्य भारत में 35+ वर्षों के कृषि अनुभव के साथ केस स्तर पर MOQ आपूर्ति।",
-      term3_t: "WhatsApp दर पुष्टि",
-      term3_d: "कोई ऑटोमेटेड ईमेल नहीं। अपनी RAP-D आईडी प्राप्त करें और सीधे डिस्पैच डेस्क को ड्राफ्ट भेजें।",
+      term3_t: "सीधा ऑफलाइन फॉलो-अप",
+      term3_d: "कोई ऑटोमेटेड ईमेल नहीं। अपनी RAP-D रेफरेंस आईडी प्राप्त करें और सीधे थोक डेस्क से जुड़ें।",
       dealer_privacy: "डीलर और क्षेत्र की जानकारी गोपनीय रखी जाती है। हम मौजूदा भागीदारों के नाम या सार्वजनिक डीलर मैप प्रदर्शित नहीं करते।",
       f_firm: "फर्म / एग्रो-केंद्र का नाम",
-      f_proprietor: "प्रोपराइटर का नाम",
       f_contact: "संपर्क व्यक्ति का नाम",
+      f_your_name: "आपका नाम",
+      f_your_name_ph: "आपका या फर्म का नाम",
+      f_location: "स्थान (जिला / शहर)",
+      f_location_ph: "जैसे इंदौर, देवास, उज्जैन",
       f_phone: "मोबाइल / WhatsApp नंबर",
-      f_btype: "व्यापार का प्रकार",
       f_district: "म.प्र. जिला",
       f_tehsil: "तहसील / मंडी कस्बा",
-      f_lines: "इच्छित उत्पाद श्रेणियाँ",
-      f_license: "GSTIN या डीलर लाइसेंस नंबर (वैकल्पिक)",
       f_notes: "डिस्पैच नोट्स (वैकल्पिक)",
-      dealer_submit: "डीलर आवेदन तैयार करें",
-      dealer_hint: "RAP-D रेफरेंस आईडी बनती है",
+      dealer_submit: "WhatsApp पर भेजें",
+      dealer_hint: "RAP-D आईडी के साथ आपका WhatsApp ड्राफ्ट बनता है",
       select_district: "जिला चुनें",
-      btype_dist: "थोक वितरक",
-      btype_retail: "खुदरा एग्रो-केंद्र",
-      btype_fpo: "FPO / सहकारी संस्था",
       footer_about: "मध्य प्रदेश में बायो-फर्टिलाइज़र, बायो-पेस्टीसाइड, कीटनाशक और प्लांट ग्रोथ रेगुलेटर का 100% B2B थोक आपूर्तिकर्ता। 35+ वर्षों का कृषि अनुभव।",
-      footer_compliance_h: "मानक और डिस्पैच",
-      footer_compliance_d: "FCO 1985, CIBRC पंजीकृत फॉर्मूलेशन और ISO 9001 बैच गुणवत्ता रिकॉर्ड। सोमवार से शनिवार, सुबह 9:30 से शाम 6:30 IST।",
+      footer_dispatch_h: "थोक डिस्पैच",
+      footer_dispatch_d: "मध्य प्रदेश के जिलों में केस स्तर पर सीधी B2B थोक आपूर्ति। डिस्पैच डेस्क: सोमवार से शनिवार, सुबह 9:30 से शाम 6:30 IST।",
       footer_contact_h: "सीधा थोक डेस्क",
       footer_wa: "WhatsApp डिस्पैच डेस्क",
       footer_copy: "RealAgriProducts · 100% B2B थोक आपूर्ति · मध्य प्रदेश, भारत",
-      footer_note: "केवल सांकेतिक MRP — शुद्ध डीलर दर WhatsApp पर पुष्ट की जाती है",
+      footer_note: "थोक दरें अनुरोध पर WhatsApp के माध्यम से साझा की जाती हैं",
       rm_enable_motion: "रिड्यूस मोशन चालू है · एनीमेशन चलाएं",
       mb_call: "कॉल",
       drawer_title: "कोट बास्केट",
@@ -4121,8 +4035,7 @@ var HL = (() => {
       sum_lines: "चयनित उत्पाद",
       sum_cases: "कुल केस",
       sum_units: "कुल इकाइयाँ",
-      sum_mrp: "सांकेतिक कुल MRP",
-      sum_disclaimer: "केवल सांकेतिक MRP। शुद्ध थोक डीलर दर और भाड़ा WhatsApp पर तय होता है।",
+      sum_disclaimer: "थोक डीलर दर और परिवहन भाड़ा सीधे WhatsApp पर तय किया जाता है।",
       remove: "हटाएँ",
       ref_label: "रेफरेंस आईडी",
       wa_open_quote: "WhatsApp में खोलें",
@@ -4130,11 +4043,11 @@ var HL = (() => {
       copy_draft: "ड्राफ्ट कॉपी करें",
       copied: "कॉपी हो गया",
       new_quote: "नया कोट शुरू करें",
-      new_dealer: "अन्य आवेदन भेजें",
+      new_dealer: "अन्य पूछताछ भेजें",
       confirm_q_head: "कोट ड्राफ्ट तैयार है",
-      confirm_d_head: "डीलर आवेदन दर्ज हुआ",
+      confirm_d_head: "वितरक पूछताछ तैयार है",
       confirm_q_note: "इस प्रोटोटाइप में स्थानीय रूप से सहेजा गया। पूर्व-भरा WhatsApp ड्राफ्ट खोलने के लिए नीचे टैप करें।",
-      confirm_d_note: "इस प्रोटोटाइप में स्थानीय रूप से सहेजा गया। चाहें तो सारांश WhatsApp पर साझा करें।",
+      confirm_d_note: "इस प्रोटोटाइप में स्थानीय रूप से सहेजा गया। ड्राफ्ट WhatsApp पर भेजें, हमारी टीम ऑफलाइन संपर्क करेगी।",
       err_req: "यह जानकारी आवश्यक है",
       err_phone: "सही 10-अंकों का मोबाइल नंबर दर्ज करें",
       err_dist: "मध्य प्रदेश का जिला चुनें",
@@ -4172,7 +4085,7 @@ var HL = (() => {
       nameHi: "राइज़ोप्लस लिक्विड बायो-कंसोर्टियम",
       activeEn: "Azotobacter + PSB + KMB liquid blend",
       activeHi: "एज़ोटोबैक्टर + PSB + KMB तरल मिश्रण",
-      spec: "FCO 1985 · 1×10⁹ CFU/ml",
+      spec: "Liquid consortium · 1×10⁹ CFU/ml",
       crops: ["soybean", "chana", "wheat"],
       dosages: [
         { crop: "soybean", en: "250 ml / acre", hi: "250 मि.ली. / एकड़" },
@@ -4193,7 +4106,7 @@ var HL = (() => {
       nameHi: "के-सोल्यूब पोटाश बायो-ग्रेन्यूल्स",
       activeEn: "Potash mobilizing bacteria + zinc carrier",
       activeHi: "पोटाश घुलनशील जीवाणु + जिंक वाहक",
-      spec: "FCO 1985 · Granular grade",
+      spec: "Granular bio-fertilizer grade",
       crops: ["wheat", "cotton", "soybean"],
       dosages: [
         { crop: "wheat", en: "4 kg / acre", hi: "4 कि.ग्रा. / एकड़" },
@@ -4213,7 +4126,7 @@ var HL = (() => {
       nameHi: "आज़ादीनीम 1500 PPM बॉटनिकल EC",
       activeEn: "Azadirachtin 0.15% EC neem kernel extract",
       activeHi: "एज़ाडायरेक्टिन 0.15% EC नीम अर्क",
-      spec: "CIBRC Reg. · 0.15% w/w EC",
+      spec: "0.15% w/w EC · Botanical formulation",
       crops: ["cotton", "soybean", "chana"],
       dosages: [
         { crop: "cotton", en: "400 ml / acre", hi: "400 मि.ली. / एकड़" },
@@ -4234,7 +4147,7 @@ var HL = (() => {
       nameHi: "ट्राइकोशील्ड WP (ट्राइकोडर्मा 1.5%)",
       activeEn: "Trichoderma viride 1.5% WP soil protectant",
       activeHi: "ट्राइकोडर्मा विरिडी 1.5% WP मृदा रक्षक",
-      spec: "CIBRC 9(3B) · Wilt management",
+      spec: "1.5% WP · Soil application grade",
       crops: ["chana", "soybean", "cotton"],
       dosages: [
         { crop: "chana", en: "500 g / acre", hi: "500 ग्रा. / एकड़" },
@@ -4254,7 +4167,7 @@ var HL = (() => {
       nameHi: "लैम्बडाफोर्स 4.9% CS कीटनाशक",
       activeEn: "Lambda-Cyhalothrin 4.9% capsule suspension",
       activeHi: "लैम्बडा-सायहैलोथ्रिन 4.9% CS",
-      spec: "CIBRC Reg. · 4.9% CS",
+      spec: "4.9% CS · Capsule suspension",
       crops: ["cotton", "soybean", "chana"],
       dosages: [
         { crop: "cotton", en: "200 ml / acre", hi: "200 मि.ली. / एकड़" },
@@ -4275,7 +4188,7 @@ var HL = (() => {
       nameHi: "प्रोपिकोमैक्स 25% EC फफूंदनाशक",
       activeEn: "Propiconazole 25% EC systemic fungicide",
       activeHi: "प्रोपिकोनाज़ोल 25% EC फफूंदनाशक",
-      spec: "CIBRC Reg. · 25% EC",
+      spec: "25% EC · Systemic concentrate",
       crops: ["wheat", "soybean"],
       dosages: [
         { crop: "wheat", en: "200 ml / acre", hi: "200 मि.ली. / एकड़" },
@@ -4294,7 +4207,7 @@ var HL = (() => {
       nameHi: "अमीनोयील्ड सीवीड + ह्यूमिक 12%",
       activeEn: "Ascophyllum extract + potassium humate",
       activeHi: "एस्कोफाइलम अर्क + पोटैशियम ह्यूमेट",
-      spec: "FCO Bio-Stimulant · 12% liquid",
+      spec: "12% liquid · Foliar & drip grade",
       crops: ["soybean", "wheat", "chana", "cotton"],
       dosages: [
         { crop: "soybean", en: "250 ml / acre", hi: "250 मि.ली. / एकड़" },
@@ -4316,7 +4229,7 @@ var HL = (() => {
       nameHi: "गिब्बाग्रो 0.001% L ग्रोथ प्रमोटर",
       activeEn: "Gibberellic acid 0.001% L foliar tonic",
       activeHi: "जिबरेलिक एसिड 0.001% L टॉनिक",
-      spec: "CIBRC Reg. · 0.001% L",
+      spec: "0.001% L · Liquid growth promoter",
       crops: ["cotton", "wheat", "chana"],
       dosages: [
         { crop: "cotton", en: "250 ml / acre", hi: "250 मि.ली. / एकड़" },
@@ -4344,6 +4257,13 @@ var HL = (() => {
     drawerOpen: false,
   };
   try {
+    if (localStorage.getItem("rap_schema_v") !== "2") {
+      const rawCached = localStorage.getItem("rap_admin_products") || "";
+      if (/FCO|CIBRC|ISO\s*9001|9\(3B\)/i.test(rawCached)) {
+        localStorage.removeItem("rap_admin_products");
+      }
+      localStorage.setItem("rap_schema_v", "2");
+    }
     const savedProds = JSON.parse(localStorage.getItem("rap_admin_products") || "null");
     if (Array.isArray(savedProds) && savedProds.length) {
       const visible = savedProds.filter((p) => p && p.stock !== "archived" && Array.isArray(p.variants) && p.variants.length);
@@ -4369,6 +4289,15 @@ var HL = (() => {
       const footerCall = document.getElementById("footer-call-link");
       if (footerCall) footerCall.textContent = s.callNumber;
     }
+    const dispEl = document.getElementById("footer-dispatch-text");
+    if (dispEl) {
+      const hrs = state.lang === "hi" ? (s.hoursHi || s.hoursEn) : (s.hoursEn || s.hoursHi);
+      if (hrs) {
+        dispEl.textContent = state.lang === "hi"
+          ? `मध्य प्रदेश के जिलों में केस स्तर पर सीधी B2B थोक आपूर्ति। डिस्पैच डेस्क: ${hrs}।`
+          : `Case-level B2B supply across Madhya Pradesh districts. Dispatch desk open ${hrs}.`;
+      }
+    }
     const addrEl = document.getElementById("footer-address");
     if (addrEl) {
       const addr = state.lang === "hi" ? (s.addressHi || s.addressEn) : (s.addressEn || s.addressHi);
@@ -4387,7 +4316,6 @@ var HL = (() => {
   const t = (key) => (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
   const catObj = (key) => CATEGORIES.find((c) => c.key === key) || CATEGORIES[0];
   const cropObj = (key) => CROPS.find((c) => c.key === key) || CROPS[0];
-  const formatINR = (n) => "₹" + Number(n).toLocaleString("en-IN");
   const genRef = (prefix) => `${prefix}-${Math.floor(1000 + Math.random() * 9000)}`;
   const escHtml = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
 
@@ -4534,6 +4462,10 @@ var HL = (() => {
       el.textContent = t(el.dataset.i18n);
     });
     document.getElementById("catalog-search").placeholder = t("search_placeholder");
+    const dNameEl = document.getElementById("d-name");
+    const dLocEl = document.getElementById("d-location");
+    if (dNameEl) dNameEl.placeholder = t("f_your_name_ph");
+    if (dLocEl) dLocEl.placeholder = t("f_location_ph");
     document.getElementById("btn-lang-en").setAttribute("aria-pressed", String(state.lang === "en"));
     document.getElementById("btn-lang-hi").setAttribute("aria-pressed", String(state.lang === "hi"));
     syncLangThumb(!animate);
@@ -4554,32 +4486,10 @@ var HL = (() => {
 
   function populateSelects() {
     const prevQD = document.getElementById("q-district").value;
-    const prevDD = document.getElementById("d-district").value;
-    const prevBT = document.getElementById("d-type").value;
-
     const optsHtml = `<option value="">${escHtml(t("select_district"))}</option>` +
       DISTRICTS.map(([en, hi]) => `<option value="${escHtml(en)}">${escHtml(state.lang === "hi" ? hi : en)}</option>`).join("");
     document.getElementById("q-district").innerHTML = optsHtml;
-    document.getElementById("d-district").innerHTML = optsHtml;
     document.getElementById("q-district").value = prevQD;
-    document.getElementById("d-district").value = prevDD;
-
-    document.getElementById("d-type").innerHTML = [
-      ["distributor", t("btype_dist")],
-      ["retail", t("btype_retail")],
-      ["fpo", t("btype_fpo")],
-    ].map(([v, label]) => `<option value="${v}">${escHtml(label)}</option>`).join("");
-    if (prevBT) document.getElementById("d-type").value = prevBT;
-
-    const checkedLines = new Set(
-      [...document.querySelectorAll('#d-lines-wrap input:checked')].map((i) => i.value)
-    );
-    document.getElementById("d-lines-wrap").innerHTML = CATEGORIES.filter((c) => c.key !== "all").map((c) => `
-      <label class="check-opt">
-        <input type="checkbox" name="dealer-lines" value="${c.key}" ${checkedLines.has(c.key) || checkedLines.size === 0 ? "checked" : ""}>
-        <span>${escHtml(state.lang === "hi" ? c.hi : c.en)}</span>
-      </label>
-    `).join("");
   }
 
   function filteredProducts() {
@@ -4710,14 +4620,10 @@ var HL = (() => {
       btn.setAttribute("aria-pressed", String(btn.dataset.vid === nextV.id));
     });
 
-    const mrpEl = card.querySelector("[data-rate='mrp']");
     const moqEl = card.querySelector("[data-rate='moq']");
-    rollNumber(mrpEl, prevV.mrp, nextV.mrp, formatINR);
     rollNumber(moqEl, prevV.moq, nextV.moq, (n) => String(n));
 
-    const mrpSub = card.querySelector("[data-sub='mrp']");
     const moqSub = card.querySelector("[data-sub='moq']");
-    if (mrpSub) mrpSub.textContent = `${nextV.label} · ${t("per_unit")}`;
     if (moqSub) moqSub.textContent = state.lang === "hi" ? nextV.unitHi : nextV.unitEn;
 
     const studio = card.querySelector(".pack-studio");
@@ -4858,7 +4764,7 @@ var HL = (() => {
 
     function replayHeroEntrance() {
       const targets = document.querySelectorAll(
-        ".hero-copy .hero-context, .hero-copy .hero-title, .hero-copy .hero-sub, .hero-copy .hero-ctas, .hero-copy .trust-strip, .hero-editorial-meta"
+        ".hero-copy .hero-context, .hero-copy .hero-title, .hero-copy .hero-sub, .hero-copy .hero-ctas, .hero-editorial-meta"
       );
       targets.forEach((el) => {
         el.style.animation = "none";
@@ -5119,14 +5025,14 @@ var HL = (() => {
 
         <div class="rate-ledger">
           <div class="rate-cell">
-            <span class="rate-label">${escHtml(t("rate_mrp"))}</span>
-            <span class="rate-val" data-rate="mrp">${escHtml(formatINR(v.mrp))}</span>
-            <span class="rate-sub" data-sub="mrp">${escHtml(v.label)} · ${escHtml(t("per_unit"))}</span>
-          </div>
-          <div class="rate-cell">
             <span class="rate-label">${escHtml(t("rate_moq"))}</span>
             <span class="rate-val" data-rate="moq">${v.moq}</span>
             <span class="rate-sub" data-sub="moq">${escHtml(unitTxt)}</span>
+          </div>
+          <div class="rate-cell">
+            <span class="rate-label">${escHtml(t("rate_quote_label"))}</span>
+            <span class="rate-val rate-quote">${escHtml(t("rate_quote_val"))}</span>
+            <span class="rate-sub">${escHtml(t("rate_quote_sub"))}</span>
           </div>
         </div>
 
@@ -5191,7 +5097,7 @@ var HL = (() => {
     return Object.entries(state.basket).map(([key, item]) => {
       const p = PRODUCTS.find((x) => x.id === item.productId);
       const v = p?.variants.find((x) => x.id === item.variantId);
-      return p && v ? { key, p, v, cases: item.cases, units: item.cases * v.moq, mrpSub: item.cases * v.moq * v.mrp } : null;
+      return p && v ? { key, p, v, cases: item.cases, units: item.cases * v.moq } : null;
     }).filter(Boolean);
   }
 
@@ -5295,17 +5201,17 @@ var HL = (() => {
         <div class="bi-head">
           <div>
             <p class="bi-name">${escHtml(name)}</p>
-            <p class="bi-meta">${escHtml(e.v.label)} · ${e.v.moq} / case · ${escHtml(formatINR(e.v.mrp))} MRP</p>
+            <p class="bi-meta">${escHtml(e.v.label)} · ${e.v.moq} / case</p>
           </div>
           <button type="button" class="remove-btn" data-remove="${e.key}">${escHtml(t("remove"))}</button>
         </div>
         <div class="bi-controls">
           <div class="stepper bi-stepper">
             <button type="button" class="step-btn" data-d-dec="${e.key}" aria-label="Decrease cases">−</button>
-            <span class="step-val">${e.cases} ${escHtml(e.cases === 1 ? t("case_unit") : t("cases_unit"))} (${e.units})</span>
+            <span class="step-val">${e.cases} ${escHtml(e.cases === 1 ? t("case_unit") : t("cases_unit"))}</span>
             <button type="button" class="step-btn" data-d-inc="${e.key}" aria-label="Increase cases">+</button>
           </div>
-          <span class="bi-price">${escHtml(formatINR(e.mrpSub))}</span>
+          <span class="bi-price">${e.units} ${escHtml(t("units_unit"))}</span>
         </div>
       </div>`;
     }).join("");
@@ -5316,12 +5222,10 @@ var HL = (() => {
 
     const totalCases = entries.reduce((s, e) => s + e.cases, 0);
     const totalUnits = entries.reduce((s, e) => s + e.units, 0);
-    const totalMrp = entries.reduce((s, e) => s + e.mrpSub, 0);
     document.getElementById("basket-summary").innerHTML = `
       <div class="sum-row"><span style="color:var(--muted)">${escHtml(t("sum_lines"))}</span><span class="tabular">${entries.length}</span></div>
       <div class="sum-row"><span style="color:var(--muted)">${escHtml(t("sum_cases"))}</span><span class="tabular">${totalCases}</span></div>
-      <div class="sum-row"><span style="color:var(--muted)">${escHtml(t("sum_units"))}</span><span class="tabular">${totalUnits}</span></div>
-      <div class="sum-row sum-row-strong"><span>${escHtml(t("sum_mrp"))}</span><span class="tabular">${escHtml(formatINR(totalMrp))}</span></div>
+      <div class="sum-row sum-row-strong"><span>${escHtml(t("sum_units"))}</span><span class="tabular">${totalUnits}</span></div>
       <p class="sum-note">${escHtml(t("sum_disclaimer"))}</p>
     `;
   }
@@ -5475,7 +5379,7 @@ var HL = (() => {
     if (!entries.length) return;
     const refId = genRef("RAP-Q");
     const totalCases = entries.reduce((s, x) => s + x.cases, 0);
-    const totalMrp = entries.reduce((s, x) => s + x.mrpSub, 0);
+    const totalUnits = entries.reduce((s, x) => s + x.units, 0);
     const lines = entries.map((x, idx) =>
       `${idx + 1}. ${x.p.nameEn} (${x.v.label}) — ${x.cases} case${x.cases === 1 ? "" : "s"} (${x.units} units)`
     ).join("\n");
@@ -5491,7 +5395,7 @@ var HL = (() => {
       lines,
       ``,
       `Total cases: ${totalCases}`,
-      `Indicative MRP total: ${formatINR(totalMrp)}`,
+      `Total units: ${totalUnits}`,
       notes ? `Notes: ${notes}` : null,
       ``,
       `Please confirm net wholesale dealer rates and dispatch timeline.`,
@@ -5503,9 +5407,8 @@ var HL = (() => {
       variantLabel: x.v.label,
       cases: x.cases,
       units: x.units,
-      mrpSub: x.mrpSub,
     }));
-    const rec = { refId, firm, name, phone, district, tehsil, notes, message, items, totalCases, totalMrp, status: "NEW", source: "public", internalNotes: "", createdAt: new Date().toISOString() };
+    const rec = { refId, firm, name, phone, district, tehsil, notes, message, items, totalCases, totalUnits, status: "NEW", source: "public", internalNotes: "", createdAt: new Date().toISOString() };
     saveLocal("rap_quote_logs", rec);
     state.quoteSubmitted = rec;
     renderDrawer();
@@ -5513,40 +5416,25 @@ var HL = (() => {
 
   document.getElementById("dealer-form").addEventListener("submit", (e) => {
     e.preventDefault();
-    const firm = document.getElementById("d-firm").value.trim();
-    const owner = document.getElementById("d-owner").value.trim();
-    const phone = document.getElementById("d-phone").value.replace(/\D/g, "");
-    const btype = document.getElementById("d-type").value;
-    const district = document.getElementById("d-district").value;
-    const tehsil = document.getElementById("d-tehsil").value.trim();
-    const license = document.getElementById("d-license").value.trim();
-    const pickedLines = [...document.querySelectorAll('#d-lines-wrap input:checked')].map((i) => catObj(i.value).en);
+    const name = document.getElementById("d-name").value.trim();
+    const location = document.getElementById("d-location").value.trim();
 
     let ok = true;
-    setErr("err-d-firm", firm ? "" : (ok = false, t("err_req")));
-    setErr("err-d-owner", owner ? "" : (ok = false, t("err_req")));
-    setErr("err-d-phone", /^\d{10}$/.test(phone) ? "" : (ok = false, t("err_phone")));
-    setErr("err-d-district", district ? "" : (ok = false, t("err_dist")));
-    setErr("err-d-tehsil", tehsil ? "" : (ok = false, t("err_req")));
+    setErr("err-d-name", name ? "" : (ok = false, t("err_req")));
+    setErr("err-d-location", location ? "" : (ok = false, t("err_req")));
     if (!ok) return;
 
     const refId = genRef("RAP-D");
-    const typeLabel = btype === "distributor" ? "Wholesale distributor" : btype === "retail" ? "Retail agro-kendra" : "FPO / Cooperative";
     const message = [
-      `RealAgriProducts Dealer Application`,
+      `RealAgriProducts Distributor Inquiry`,
       `Ref: ${refId}`,
-      `Firm: ${firm}`,
-      `Proprietor: ${owner}`,
-      `Phone: ${phone}`,
-      `Business type: ${typeLabel}`,
-      `Location: ${tehsil}, ${district}, MP`,
-      `Product lines: ${pickedLines.length ? pickedLines.join(", ") : "All lines"}`,
-      license ? `GSTIN / License: ${license}` : null,
+      `Name: ${name}`,
+      `Location: ${location}`,
       ``,
-      `Please share dealer onboarding terms and wholesale price sheet.`,
-    ].filter((l) => l !== null).join("\n");
+      `Interested in distributorship / wholesale supply. Please reach out offline.`,
+    ].join("\n");
 
-    const rec = { refId, firm, owner, phone, typeLabel, district, tehsil, pickedLines, license, message, status: "NEW", source: "public", internalNotes: "", createdAt: new Date().toISOString() };
+    const rec = { refId, name, location, phone: "", message, status: "NEW", source: "public", internalNotes: "", createdAt: new Date().toISOString() };
     saveLocal("rap_dealer_logs", rec);
     state.dealerSubmitted = rec;
     renderDealerConfirmation();

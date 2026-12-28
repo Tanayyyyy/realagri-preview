@@ -1137,7 +1137,7 @@
             <tr>
               <th>Formulation (EN / हिंदी)</th>
               <th>Category &amp; crops</th>
-              <th>Pack variants &amp; MRP</th>
+              <th>Pack variants &amp; MOQ</th>
               <th>Stock status</th>
               <th style="text-align:right;">Action</th>
             </tr>
@@ -1171,15 +1171,15 @@
       <section id="view-dealers" class="panel" hidden aria-label="Dealer applications">
         <div class="filter-bar">
           <div class="pill-row" id="dealer-status-pills" role="group" aria-label="Filter dealer applications by status"></div>
-          <select class="filter-select" id="dealer-district-filter" aria-label="Filter by MP district"></select>
+          <span class="mono" style="font-size:12px; color:var(--muted);" id="dealer-list-count"></span>
         </div>
         <table class="ledger-table">
           <thead>
             <tr>
               <th>Reference &amp; date</th>
-              <th>Firm &amp; proprietor</th>
+              <th>Name</th>
               <th>Location</th>
-              <th>Lines &amp; license</th>
+              <th>Offline follow-up</th>
               <th>Status</th>
               <th style="text-align:right;">Action</th>
             </tr>
@@ -1312,8 +1312,8 @@
       </div>
       <div class="form-grid cols-2">
         <div class="field">
-          <label for="pf-spec">Compliance spec (FCO / CIBRC / ISO)</label>
-          <input id="pf-spec" class="input mono" placeholder="FCO 1985 · 1×10⁹ CFU/ml" required>
+          <label for="pf-spec">Formulation spec / grade</label>
+          <input id="pf-spec" class="input mono" placeholder="Liquid grade · 1×10⁹ CFU/ml" required>
         </div>
         <div class="field">
           <label for="pf-pdf">Technical spec PDF (prototype ref)</label>
@@ -1328,8 +1328,11 @@
       </div>
 
       <div class="field">
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-          <span class="field-label">Pack variants (MRP ₹ &amp; Case MOQ)</span>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+          <div>
+            <span class="field-label">Pack variants (Case MOQ &amp; internal ref)</span>
+            <p style="margin:2px 0 0; font-size:11.5px; color:var(--muted);">Prices are hidden on the public website</p>
+          </div>
           <button type="button" class="btn btn-outline btn-sm" id="btn-add-variant">+ Add pack</button>
         </div>
         <div id="pf-variants-wrap" style="display:flex; flex-direction:column; gap:8px; margin-top:4px;"></div>
@@ -1461,7 +1464,7 @@
       id: "rhizoplus", category: "bio-fert", stock: "in",
       nameEn: "RhizoPlus Liquid Bio-Consortium", nameHi: "राइज़ोप्लस लिक्विड बायो-कंसोर्टियम",
       activeEn: "Azotobacter + PSB + KMB liquid blend", activeHi: "एज़ोटोबैक्टर + PSB + KMB तरल मिश्रण",
-      spec: "FCO 1985 · 1×10⁹ CFU/ml", crops: ["soybean", "chana", "wheat"],
+      spec: "Liquid consortium · 1×10⁹ CFU/ml", crops: ["soybean", "chana", "wheat"],
       dosages: [
         { crop: "soybean", en: "250 ml / acre", hi: "250 मि.ली. / एकड़" },
         { crop: "chana", en: "250 ml / acre", hi: "250 मि.ली. / एकड़" },
@@ -1477,7 +1480,7 @@
       id: "ksolub", category: "bio-fert", stock: "in",
       nameEn: "K-Solub Potash Bio-Granules", nameHi: "के-सोल्यूब पोटाश बायो-ग्रेन्यूल्स",
       activeEn: "Potash mobilizing bacteria + zinc carrier", activeHi: "पोटाश घुलनशील जीवाणु + जिंक वाहक",
-      spec: "FCO 1985 · Granular grade", crops: ["wheat", "cotton", "soybean"],
+      spec: "Granular bio-fertilizer grade", crops: ["wheat", "cotton", "soybean"],
       dosages: [
         { crop: "wheat", en: "4 kg / acre", hi: "4 कि.ग्रा. / एकड़" },
         { crop: "cotton", en: "5 kg / acre", hi: "5 कि.ग्रा. / एकड़" },
@@ -1492,7 +1495,7 @@
       id: "azadineem", category: "bio-pest", stock: "in",
       nameEn: "AzadiNeem 1500 PPM Botanical EC", nameHi: "आज़ादीनीम 1500 PPM बॉटनिकल EC",
       activeEn: "Azadirachtin 0.15% EC neem kernel extract", activeHi: "एज़ाडायरेक्टिन 0.15% EC नीम अर्क",
-      spec: "CIBRC Reg. · 0.15% w/w EC", crops: ["cotton", "soybean", "chana"],
+      spec: "0.15% w/w EC · Botanical formulation", crops: ["cotton", "soybean", "chana"],
       dosages: [
         { crop: "cotton", en: "400 ml / acre", hi: "400 मि.ली. / एकड़" },
         { crop: "soybean", en: "300 ml / acre", hi: "300 मि.ली. / एकड़" },
@@ -1508,7 +1511,7 @@
       id: "trichoshield", category: "bio-pest", stock: "seasonal",
       nameEn: "TrichoShield WP (Trichoderma 1.5%)", nameHi: "ट्राइकोशील्ड WP (ट्राइकोडर्मा 1.5%)",
       activeEn: "Trichoderma viride 1.5% WP soil protectant", activeHi: "ट्राइकोडर्मा विरिडी 1.5% WP मृदा रक्षक",
-      spec: "CIBRC 9(3B) · Wilt management", crops: ["chana", "soybean", "cotton"],
+      spec: "1.5% WP · Soil application grade", crops: ["chana", "soybean", "cotton"],
       dosages: [
         { crop: "chana", en: "500 g / acre", hi: "500 ग्रा. / एकड़" },
         { crop: "soybean", en: "500 g / acre", hi: "500 ग्रा. / एकड़" },
@@ -1523,7 +1526,7 @@
       id: "lambdaforce", category: "pest", stock: "in",
       nameEn: "LambdaForce 4.9% CS Insecticide", nameHi: "लैम्बडाफोर्स 4.9% CS कीटनाशक",
       activeEn: "Lambda-Cyhalothrin 4.9% capsule suspension", activeHi: "लैम्बडा-सायहैलोथ्रिन 4.9% CS",
-      spec: "CIBRC Reg. · 4.9% CS", crops: ["cotton", "soybean", "chana"],
+      spec: "4.9% CS · Capsule suspension", crops: ["cotton", "soybean", "chana"],
       dosages: [
         { crop: "cotton", en: "200 ml / acre", hi: "200 मि.ली. / एकड़" },
         { crop: "soybean", en: "150 ml / acre", hi: "150 मि.ली. / एकड़" },
@@ -1539,7 +1542,7 @@
       id: "propicomax", category: "pest", stock: "in",
       nameEn: "PropicoMax 25% EC Fungicide", nameHi: "प्रोपिकोमैक्स 25% EC फफूंदनाशक",
       activeEn: "Propiconazole 25% EC systemic fungicide", activeHi: "प्रोपिकोनाज़ोल 25% EC फफूंदनाशक",
-      spec: "CIBRC Reg. · 25% EC", crops: ["wheat", "soybean"],
+      spec: "25% EC · Systemic concentrate", crops: ["wheat", "soybean"],
       dosages: [
         { crop: "wheat", en: "200 ml / acre", hi: "200 मि.ली. / एकड़" },
         { crop: "soybean", en: "200 ml / acre", hi: "200 मि.ली. / एकड़" },
@@ -1553,7 +1556,7 @@
       id: "aminoyield", category: "pgr", stock: "in",
       nameEn: "AminoYield Seaweed + Humic 12%", nameHi: "अमीनोयील्ड सीवीड + ह्यूमिक 12%",
       activeEn: "Ascophyllum extract + potassium humate", activeHi: "एस्कोफाइलम अर्क + पोटैशियम ह्यूमेट",
-      spec: "FCO Bio-Stimulant · 12% liquid", crops: ["soybean", "wheat", "chana", "cotton"],
+      spec: "12% liquid · Foliar & drip grade", crops: ["soybean", "wheat", "chana", "cotton"],
       dosages: [
         { crop: "soybean", en: "250 ml / acre", hi: "250 मि.ली. / एकड़" },
         { crop: "wheat", en: "350 ml / acre", hi: "350 मि.ली. / एकड़" },
@@ -1570,7 +1573,7 @@
       id: "gibbagro", category: "pgr", stock: "seasonal",
       nameEn: "GibbaGro 0.001% L Promoter", nameHi: "गिब्बाग्रो 0.001% L ग्रोथ प्रमोटर",
       activeEn: "Gibberellic acid 0.001% L foliar tonic", activeHi: "जिबरेलिक एसिड 0.001% L टॉनिक",
-      spec: "CIBRC Reg. · 0.001% L", crops: ["cotton", "wheat", "chana"],
+      spec: "0.001% L · Liquid growth promoter", crops: ["cotton", "wheat", "chana"],
       dosages: [
         { crop: "cotton", en: "250 ml / acre", hi: "250 मि.ली. / एकड़" },
         { crop: "wheat", en: "250 ml / acre", hi: "250 मि.ली. / एकड़" },
@@ -1587,74 +1590,68 @@
     {
       refId: "RAP-Q-8412", firm: "Mahakal Krishi Seva Kendra", name: "Rakesh Choudhary", phone: "9826144210",
       district: "Ujjain", tehsil: "Nagda", status: "NEW", source: "sample", createdAt: "2026-12-27T08:20:00Z",
-      totalCases: 7, totalMrp: 49200,
+      totalCases: 7, totalUnits: 108,
       items: [
-        { productId: "rhizoplus", nameEn: "RhizoPlus Liquid Bio-Consortium", variantLabel: "1 L", cases: 4, units: 48, mrpSub: 30720 },
-        { productId: "aminoyield", nameEn: "AminoYield Seaweed + Humic 12%", variantLabel: "500 ml", cases: 3, units: 60, mrpSub: 18480 },
+        { productId: "rhizoplus", nameEn: "RhizoPlus Liquid Bio-Consortium", variantLabel: "1 L", cases: 4, units: 48 },
+        { productId: "aminoyield", nameEn: "AminoYield Seaweed + Humic 12%", variantLabel: "500 ml", cases: 3, units: 60 },
       ],
       notes: "Urgent transport quote to Nagda mandi road.",
       internalNotes: "",
-      message: "RealAgriProducts Bulk Quote Draft\nRef: RAP-Q-8412\nFirm: Mahakal Krishi Seva Kendra\nLocation: Nagda, Ujjain, MP\nTotal cases: 7\nIndicative MRP total: ₹49,200",
+      message: "RealAgriProducts Bulk Quote Draft\nRef: RAP-Q-8412\nFirm: Mahakal Krishi Seva Kendra\nLocation: Nagda, Ujjain, MP\nTotal cases: 7\nTotal units: 108",
     },
     {
       refId: "RAP-Q-8305", firm: "Patidar Agro Traders", name: "Sanjay Patidar", phone: "9425088712",
       district: "Indore", tehsil: "Sanwer", status: "QUOTED_WA", source: "sample", createdAt: "2026-12-26T10:45:00Z",
-      totalCases: 10, totalMrp: 77400,
+      totalCases: 10, totalUnits: 160,
       items: [
-        { productId: "lambdaforce", nameEn: "LambdaForce 4.9% CS Insecticide", variantLabel: "1 L", cases: 5, units: 60, mrpSub: 64800 },
-        { productId: "trichoshield", nameEn: "TrichoShield WP (Trichoderma 1.5%)", variantLabel: "1 kg Pouch", cases: 5, units: 100, mrpSub: 12600 },
+        { productId: "lambdaforce", nameEn: "LambdaForce 4.9% CS Insecticide", variantLabel: "1 L", cases: 5, units: 60 },
+        { productId: "trichoshield", nameEn: "TrichoShield WP (Trichoderma 1.5%)", variantLabel: "1 kg Pouch", cases: 5, units: 100 },
       ],
       notes: "Please confirm cash discount on full lot.",
       internalNotes: "Shared net rate sheet on WhatsApp. Awaiting transport slot confirmation.",
-      message: "RealAgriProducts Bulk Quote Draft\nRef: RAP-Q-8305\nFirm: Patidar Agro Traders\nLocation: Sanwer, Indore, MP\nTotal cases: 10",
+      message: "RealAgriProducts Bulk Quote Draft\nRef: RAP-Q-8305\nFirm: Patidar Agro Traders\nLocation: Sanwer, Indore, MP\nTotal cases: 10\nTotal units: 160",
     },
     {
       refId: "RAP-Q-8190", firm: "Sehore Kisan Inputs", name: "Dinesh Verma", phone: "9893011294",
       district: "Sehore", tehsil: "Ashta", status: "CONVERTED", source: "sample", createdAt: "2026-12-24T06:15:00Z",
-      totalCases: 6, totalMrp: 35400,
+      totalCases: 6, totalUnits: 36,
       items: [
-        { productId: "ksolub", nameEn: "K-Solub Potash Bio-Granules", variantLabel: "4 kg Bucket", cases: 6, units: 36, mrpSub: 35400 },
+        { productId: "ksolub", nameEn: "K-Solub Potash Bio-Granules", variantLabel: "4 kg Bucket", cases: 6, units: 36 },
       ],
       notes: "Repeat monthly indent.",
       internalNotes: "Confirmed by phone. Dispatched via local transporter.",
-      message: "RealAgriProducts Bulk Quote Draft\nRef: RAP-Q-8190\nFirm: Sehore Kisan Inputs\nLocation: Ashta, Sehore, MP",
+      message: "RealAgriProducts Bulk Quote Draft\nRef: RAP-Q-8190\nFirm: Sehore Kisan Inputs\nLocation: Ashta, Sehore, MP\nTotal cases: 6\nTotal units: 36",
     },
     {
       refId: "RAP-Q-8104", firm: "Malwa Beej Bhandar", name: "Harish Parmar", phone: "9752033491",
       district: "Dewas", tehsil: "Sonkatch", status: "CLOSED", source: "sample", createdAt: "2026-12-20T12:00:00Z",
-      totalCases: 4, totalMrp: 29200,
+      totalCases: 4, totalUnits: 48,
       items: [
-        { productId: "azadineem", nameEn: "AzadiNeem 1500 PPM Botanical EC", variantLabel: "1 L", cases: 4, units: 48, mrpSub: 29200 },
+        { productId: "azadineem", nameEn: "AzadiNeem 1500 PPM Botanical EC", variantLabel: "1 L", cases: 4, units: 48 },
       ],
       notes: "Enquiry for next season rate estimate.",
-      internalNotes: "Closed after sharing indicative list.",
-      message: "RealAgriProducts Bulk Quote Draft\nRef: RAP-Q-8104\nFirm: Malwa Beej Bhandar\nLocation: Sonkatch, Dewas, MP",
+      internalNotes: "Closed after sharing wholesale quote on WhatsApp.",
+      message: "RealAgriProducts Bulk Quote Draft\nRef: RAP-Q-8104\nFirm: Malwa Beej Bhandar\nLocation: Sonkatch, Dewas, MP\nTotal cases: 4\nTotal units: 48",
     },
   ];
 
   const DEFAULT_DEALER_SEEDS = [
     {
-      refId: "RAP-D-4421", firm: "Ratlam Agro Distributors", owner: "Vikram Rathore", phone: "9827055612",
-      typeLabel: "Wholesale distributor", district: "Ratlam", tehsil: "Jaora",
-      pickedLines: ["Bio-Fertilizers", "Bio-Pesticides", "PGR"], license: "23AAHCR4821K1Z5",
+      refId: "RAP-D-4421", name: "Vikram Rathore — Ratlam Agro", location: "Jaora, Ratlam", phone: "",
       status: "NEW", source: "sample", createdAt: "2026-12-27T07:10:00Z", internalNotes: "",
-      message: "RealAgriProducts Dealer Application\nRef: RAP-D-4421\nFirm: Ratlam Agro Distributors\nLocation: Jaora, Ratlam, MP",
+      message: "RealAgriProducts Distributor Inquiry\nRef: RAP-D-4421\nName: Vikram Rathore — Ratlam Agro\nLocation: Jaora, Ratlam",
     },
     {
-      refId: "RAP-D-4398", firm: "Nimar Kisan Kendra", owner: "Pradeep Joshi", phone: "9424077823",
-      typeLabel: "Retail agro-kendra", district: "Khargone", tehsil: "Barwaha",
-      pickedLines: ["Pesticides", "Bio-Pesticides"], license: "MP/KGN/PEST/2024/118",
+      refId: "RAP-D-4398", name: "Pradeep Joshi — Nimar Kisan Kendra", location: "Barwaha, Khargone", phone: "9424077823",
       status: "CONTACTED", source: "sample", createdAt: "2026-12-25T09:30:00Z",
-      internalNotes: "Called proprietor. Requested pesticide license copy on WhatsApp.",
-      message: "RealAgriProducts Dealer Application\nRef: RAP-D-4398\nFirm: Nimar Kisan Kendra\nLocation: Barwaha, Khargone, MP",
+      internalNotes: "Spoke offline. Follow up next week on territory requirement.",
+      message: "RealAgriProducts Distributor Inquiry\nRef: RAP-D-4398\nName: Pradeep Joshi — Nimar Kisan Kendra\nLocation: Barwaha, Khargone",
     },
     {
-      refId: "RAP-D-4312", firm: "Vidisha FPO Inputs Co-op", owner: "Arvind Tiwari", phone: "9926099145",
-      typeLabel: "FPO / Cooperative", district: "Vidisha", tehsil: "Basoda",
-      pickedLines: ["Bio-Fertilizers", "PGR"], license: "FPO-MP-VDS-049",
+      refId: "RAP-D-4312", name: "Arvind Tiwari — Vidisha Co-op", location: "Basoda, Vidisha", phone: "9926099145",
       status: "APPROVED", source: "sample", createdAt: "2026-12-21T11:20:00Z",
-      internalNotes: "GSTIN verified. Ready for Phase 2 dealer portal account.",
-      message: "RealAgriProducts Dealer Application\nRef: RAP-D-4312\nFirm: Vidisha FPO Inputs Co-op\nLocation: Basoda, Vidisha, MP",
+      internalNotes: "Offline verification complete. Ready for wholesale dispatch.",
+      message: "RealAgriProducts Distributor Inquiry\nRef: RAP-D-4312\nName: Arvind Tiwari — Vidisha Co-op\nLocation: Basoda, Vidisha",
     },
   ];
 
@@ -1673,7 +1670,6 @@
   /* ---------------- Storage Helpers ---------------- */
   const deepClone = (x) => JSON.parse(JSON.stringify(x));
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
-  const formatINR = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
   const formatDate = (iso) => {
     try {
       return new Date(iso).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
@@ -1701,7 +1697,6 @@
     stockFilter: "all",
     quoteStatus: "all",
     dealerStatus: "all",
-    dealerDistrict: "all",
     products: [],
     quoteSeeds: [],
     dealerSeeds: [],
@@ -1714,6 +1709,18 @@
   };
 
   function loadAll() {
+    try {
+      if (localStorage.getItem("rap_schema_v") !== "2") {
+        const rawProds = localStorage.getItem(KEYS.products) || "";
+        if (/FCO|CIBRC|ISO\s*9001|9\(3B\)/i.test(rawProds)) {
+          localStorage.removeItem(KEYS.products);
+        }
+        writeJson(KEYS.quotesSeeds, DEFAULT_QUOTE_SEEDS);
+        writeJson(KEYS.dealersSeeds, DEFAULT_DEALER_SEEDS);
+        localStorage.setItem("rap_schema_v", "2");
+      }
+    } catch {}
+
     const prods = readJson(KEYS.products, null);
     state.products = Array.isArray(prods) && prods.length ? prods : deepClone(DEFAULT_PRODUCTS);
 
@@ -1935,10 +1942,9 @@
     }
 
     tbody.innerHTML = list.map((p) => {
-      const firstV = p.variants[0] || { packType: "bottle", label: "—", mrp: 0 };
-      const mrpMin = Math.min(...p.variants.map((v) => Number(v.mrp || 0)));
-      const mrpMax = Math.max(...p.variants.map((v) => Number(v.mrp || 0)));
-      const mrpTxt = mrpMin === mrpMax ? formatINR(mrpMin) : `${formatINR(mrpMin)} – ${formatINR(mrpMax)}`;
+      const firstV = p.variants[0] || { packType: "bottle", label: "—", moq: 0 };
+      const packNames = p.variants.map((v) => v.label).join(", ");
+      const minMoq = Math.min(...p.variants.map((v) => Number(v.moq || 0)));
       const cropsHtml = (p.crops || []).map((c) => `<span class="mini-chip">${esc(c.charAt(0).toUpperCase() + c.slice(1))}</span>`).join("");
       return `<tr>
         <td class="cell-primary">
@@ -1957,10 +1963,10 @@
             <div class="chip-row">${cropsHtml}</div>
           </div>
         </td>
-        <td data-label="Variants & MRP">
+        <td data-label="Packs & MOQ">
           <div class="tabular">
-            <div style="font-weight:600;">${esc(mrpTxt)}</div>
-            <div style="font-size:12px; color:var(--muted);">${p.variants.length} pack${p.variants.length === 1 ? "" : "s"} · MOQ from ${Math.min(...p.variants.map((v) => Number(v.moq || 0)))}</div>
+            <div style="font-weight:600;">${esc(packNames)}</div>
+            <div style="font-size:12px; color:var(--muted);">${p.variants.length} pack${p.variants.length === 1 ? "" : "s"} · MOQ from ${minMoq}</div>
           </div>
         </td>
         <td data-label="Stock">
@@ -1991,6 +1997,12 @@
   }
 
   /* ---------------- View 2: Bulk Quotes ---------------- */
+  function quoteUnits(rec) {
+    if (rec.totalUnits != null && rec.totalUnits !== "") return Number(rec.totalUnits);
+    if (Array.isArray(rec.items)) return rec.items.reduce((s, it) => s + Number(it.units || 0), 0);
+    return 0;
+  }
+
   function renderQuotes() {
     const quotes = allQuotes();
     const pillsWrap = document.getElementById("quote-status-pills");
@@ -2022,8 +2034,9 @@
 
     tbody.innerHTML = list.map((rec) => {
       const st = Q_STATUS[rec.status] || Q_STATUS.NEW;
+      const units = quoteUnits(rec);
       const summaryHtml = rec.totalCases
-        ? `<div style="white-space:nowrap;">${rec.totalCases} case${rec.totalCases === 1 ? "" : "s"}</div><div style="font-size:12px; color:var(--muted); white-space:nowrap;">${formatINR(rec.totalMrp || 0)}</div>`
+        ? `<div style="white-space:nowrap;">${rec.totalCases} case${rec.totalCases === 1 ? "" : "s"}</div>${units ? `<div style="font-size:12px; color:var(--muted); white-space:nowrap;">${units} units</div>` : ""}`
         : `<span style="color:var(--muted);">See draft message</span>`;
       const srcBadge = rec.source === "public" ? `<span class="mini-chip is-live">Public site</span>` : "";
       return `<tr>
@@ -2055,6 +2068,13 @@
   }
 
   /* ---------------- View 3: Dealer Applications ---------------- */
+  function dealerDisplayName(rec) {
+    return rec.name || rec.firm || rec.owner || "—";
+  }
+  function dealerDisplayLocation(rec) {
+    return rec.location || [rec.tehsil, rec.district].filter(Boolean).join(", ") || "—";
+  }
+
   function renderDealers() {
     const dealers = allDealers();
     const pillsWrap = document.getElementById("dealer-status-pills");
@@ -2067,30 +2087,29 @@
       b.addEventListener("click", () => { state.dealerStatus = b.dataset.ds; renderDealers(); });
     });
 
-    const dSel = document.getElementById("dealer-district-filter");
-    dSel.innerHTML = `<option value="all">All MP districts</option>` + DISTRICTS.map((d) => `<option value="${esc(d)}" ${state.dealerDistrict === d ? "selected" : ""}>${esc(d)}</option>`).join("");
-
     const q = state.search.trim().toLowerCase();
     const list = dealers.filter((rec) => {
       if (state.dealerStatus !== "all" && rec.status !== state.dealerStatus) return false;
-      if (state.dealerDistrict !== "all" && rec.district !== state.dealerDistrict) return false;
       if (q) {
-        const hay = `${rec.refId} ${rec.firm} ${rec.owner} ${rec.phone} ${rec.district} ${rec.tehsil} ${rec.license || ""}`.toLowerCase();
+        const hay = `${rec.refId} ${dealerDisplayName(rec)} ${dealerDisplayLocation(rec)} ${rec.phone || ""} ${rec.internalNotes || ""}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
+    document.getElementById("dealer-list-count").textContent = `${list.length} of ${dealers.length} shown`;
 
     const tbody = document.getElementById("dealers-tbody");
     if (!list.length) {
-      tbody.innerHTML = `<tr><td colspan="6" class="empty-row">No dealer applications match this filter.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" class="empty-row">No dealer inquiries match this filter.</td></tr>`;
       return;
     }
 
     tbody.innerHTML = list.map((rec) => {
       const st = D_STATUS[rec.status] || D_STATUS.NEW;
       const srcBadge = rec.source === "public" ? `<span class="mini-chip is-live">Public site</span>` : "";
-      const linesTxt = (rec.pickedLines && rec.pickedLines.length) ? rec.pickedLines.join(", ") : "All lines";
+      const followTxt = rec.phone
+        ? `<div class="tabular" style="font-size:12.5px;">${esc(rec.phone)}</div>`
+        : `<div style="font-size:12px; color:var(--muted);">Via WhatsApp / offline</div>`;
       return `<tr>
         <td class="cell-primary">
           <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
@@ -2099,19 +2118,9 @@
           </div>
           <div style="font-size:12px; color:var(--muted); margin-top:2px;">${esc(formatDate(rec.createdAt))}</div>
         </td>
-        <td data-label="Firm & proprietor">
-          <div>
-            <div style="font-weight:600;">${esc(rec.firm)}</div>
-            <div style="font-size:12px; color:var(--muted);">${esc(rec.owner)} · ${esc(rec.typeLabel || "Dealer")}</div>
-          </div>
-        </td>
-        <td data-label="Location">${esc(rec.tehsil)}, ${esc(rec.district)}</td>
-        <td data-label="Lines & license">
-          <div>
-            <div style="font-size:12.5px;">${esc(linesTxt)}</div>
-            <div class="mono" style="font-size:11px; color:var(--muted);">${rec.license ? esc(rec.license) : "License pending"}</div>
-          </div>
-        </td>
+        <td data-label="Name"><div style="font-weight:600;">${esc(dealerDisplayName(rec))}</div></td>
+        <td data-label="Location">${esc(dealerDisplayLocation(rec))}</td>
+        <td data-label="Follow-up">${followTxt}</td>
         <td data-label="Status"><span class="st-badge ${st.cls}"><span class="st-dot"></span>${esc(st.label)}</span></td>
         <td class="cell-action" style="text-align:right;">
           <button type="button" class="btn btn-outline btn-sm" data-open-dealer="${esc(rec.refId)}">Review</button>
@@ -2199,12 +2208,12 @@
           </select>
         </div>
         <div class="field">
-          <label>MRP (₹)</label>
-          <input class="input tabular" type="number" min="1" data-vf="mrp" value="${esc(v.mrp)}" ${isAdmin ? "" : "disabled"} required>
-        </div>
-        <div class="field">
           <label>Case MOQ</label>
           <input class="input tabular" type="number" min="1" data-vf="moq" value="${esc(v.moq)}" ${isAdmin ? "" : "disabled"} required>
+        </div>
+        <div class="field">
+          <label>Internal ref (₹)</label>
+          <input class="input tabular" type="number" min="0" data-vf="mrp" value="${v.mrp != null && v.mrp !== "" ? esc(v.mrp) : ""}" ${isAdmin ? "" : "disabled"} placeholder="Optional">
         </div>
         <button type="button" class="btn btn-outline btn-sm" data-del-var="${i}" ${(isAdmin && state.activeVariantRows.length > 1) ? "" : "disabled"} style="height:38px;">Remove</button>
       </div>
@@ -2214,7 +2223,9 @@
       el.addEventListener("input", () => {
         const idx = Number(el.closest("[data-vidx]").dataset.vidx);
         const f = el.dataset.vf;
-        state.activeVariantRows[idx][f] = (f === "mrp" || f === "moq") ? Number(el.value || 0) : el.value;
+        if (f === "moq") state.activeVariantRows[idx][f] = Number(el.value || 0);
+        else if (f === "mrp") state.activeVariantRows[idx][f] = el.value === "" ? "" : Number(el.value);
+        else state.activeVariantRows[idx][f] = el.value;
       });
     });
     wrap.querySelectorAll("[data-del-var]").forEach((btn) => {
@@ -2240,7 +2251,7 @@
     document.getElementById("pf-active-hi").value = existing ? existing.activeHi : "";
     document.getElementById("pf-cat").value = existing ? existing.category : "bio-fert";
     document.getElementById("pf-stock").value = existing ? existing.stock : "in";
-    document.getElementById("pf-spec").value = existing ? existing.spec : "FCO 1985";
+    document.getElementById("pf-spec").value = existing ? existing.spec : "";
     document.getElementById("pf-pdf").value = "";
     document.getElementById("pf-pdf-name").textContent = state.activePdfName ? `Attached: ${state.activePdfName}` : "No PDF attached";
 
@@ -2257,7 +2268,7 @@
 
     state.activeVariantRows = existing
       ? deepClone(existing.variants)
-      : [{ id: "1l", label: "1 L", short: "1L", mrp: 600, moq: 12, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" }];
+      : [{ id: "1l", label: "1 L", short: "1L", mrp: "", moq: 12, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" }];
     renderVariantRows();
 
     document.querySelectorAll("#product-form input, #product-form select").forEach((el) => {
@@ -2277,17 +2288,18 @@
     state.activeQuoteRef = refId;
     document.getElementById("qd-title").textContent = rec.refId;
     document.getElementById("qd-sub").textContent = `${rec.firm} · ${formatDate(rec.createdAt)}`;
+    const totalUnits = quoteUnits(rec);
 
     const itemsHtml = (rec.items && rec.items.length)
       ? `<div class="detail-block">
           <table class="items-table">
-            <thead><tr><th>SKU</th><th class="num-r">Cases</th><th class="num-r">Indicative MRP</th></tr></thead>
+            <thead><tr><th>SKU</th><th class="num-r">Cases</th><th class="num-r">Units</th></tr></thead>
             <tbody>
-              ${rec.items.map((it) => `<tr><td>${esc(it.nameEn)}<br><span style="color:var(--muted);font-size:11.5px;">${esc(it.variantLabel)} · ${it.units} units</span></td><td class="num-r">${it.cases}</td><td class="num-r">${formatINR(it.mrpSub)}</td></tr>`).join("")}
+              ${rec.items.map((it) => `<tr><td>${esc(it.nameEn)}<br><span style="color:var(--muted);font-size:11.5px;">${esc(it.variantLabel)}</span></td><td class="num-r">${it.cases}</td><td class="num-r">${it.units}</td></tr>`).join("")}
             </tbody>
           </table>
           <div style="display:flex; justify-content:space-between; padding-top:8px; font-weight:600;" class="tabular">
-            <span>Total (${rec.totalCases} case${rec.totalCases === 1 ? "" : "s"})</span><span>${formatINR(rec.totalMrp)}</span>
+            <span>Total (${rec.totalCases} case${rec.totalCases === 1 ? "" : "s"})</span><span>${totalUnits} units</span>
           </div>
         </div>`
       : `<div class="detail-block"><pre class="draft-pre">${esc(rec.message || "No line-item breakdown attached.")}</pre></div>`;
@@ -2310,7 +2322,7 @@
       </div>
       <div class="field">
         <label for="qd-internal-notes">Internal staff notes</label>
-        <textarea id="qd-internal-notes" class="textarea" placeholder="Add rate discount offered, transport timeline, or follow-up reminder">${esc(rec.internalNotes || "")}</textarea>
+        <textarea id="qd-internal-notes" class="textarea" placeholder="Add quoted rate, transport timeline, or follow-up reminder">${esc(rec.internalNotes || "")}</textarea>
       </div>
     `;
     let pendingStatus = rec.status;
@@ -2342,24 +2354,22 @@
     const rec = allDealers().find((d) => d.refId === refId);
     if (!rec) return;
     state.activeDealerRef = refId;
+    const dName = dealerDisplayName(rec);
+    const dLoc = dealerDisplayLocation(rec);
     document.getElementById("dd-title").textContent = rec.refId;
-    document.getElementById("dd-sub").textContent = `${rec.firm} · ${rec.district}, MP`;
+    document.getElementById("dd-sub").textContent = `${dName} · ${dLoc}`;
 
     const body = document.getElementById("dealer-drawer-body");
     body.innerHTML = `
       <div class="detail-block detail-kv">
-        <div><span class="detail-k">Firm / Agro-kendra</span><span class="detail-v">${esc(rec.firm)}</span></div>
-        <div><span class="detail-k">Proprietor</span><span class="detail-v">${esc(rec.owner)}</span></div>
-        <div><span class="detail-k">Phone / WhatsApp</span><span class="detail-v tabular">${esc(rec.phone)}</span></div>
-        <div><span class="detail-k">Business type</span><span class="detail-v">${esc(rec.typeLabel || "Dealer")}</span></div>
-        <div><span class="detail-k">Location</span><span class="detail-v">${esc(rec.tehsil)}, ${esc(rec.district)}, MP</span></div>
-        <div><span class="detail-k">GSTIN / Trade license</span><span class="detail-v mono">${rec.license ? esc(rec.license) : "Not provided yet"}</span></div>
+        <div><span class="detail-k">Name</span><span class="detail-v">${esc(dName)}</span></div>
+        <div><span class="detail-k">Location</span><span class="detail-v">${esc(dLoc)}</span></div>
+        <div><span class="detail-k">Submitted</span><span class="detail-v">${esc(formatDate(rec.createdAt))}</span></div>
+        <div><span class="detail-k">Source</span><span class="detail-v">${rec.source === "public" ? "Public website submission" : "Sample seed record"}</span></div>
       </div>
-      <div class="detail-block">
-        <span class="detail-k">Interested product lines</span>
-        <div class="chip-row" style="margin-top:6px;">
-          ${(rec.pickedLines && rec.pickedLines.length ? rec.pickedLines : ["All lines"]).map((l) => `<span class="mini-chip">${esc(l)}</span>`).join("")}
-        </div>
+      <div class="field">
+        <label for="dd-phone">Phone / WhatsApp (added offline)</label>
+        <input id="dd-phone" class="input tabular" type="tel" inputmode="numeric" placeholder="Optional — add once contacted on WhatsApp" value="${esc(rec.phone || "")}">
       </div>
       <div class="field">
         <span class="field-label">Onboarding status</span>
@@ -2368,8 +2378,8 @@
         </div>
       </div>
       <div class="field">
-        <label for="dd-internal-notes">Internal onboarding notes</label>
-        <textarea id="dd-internal-notes" class="textarea" placeholder="License verification status, territory exclusivity notes, follow-up date">${esc(rec.internalNotes || "")}</textarea>
+        <label for="dd-internal-notes">Internal follow-up notes</label>
+        <textarea id="dd-internal-notes" class="textarea" placeholder="Call summary, territory discussion, next follow-up date">${esc(rec.internalNotes || "")}</textarea>
       </div>
     `;
     let pendingStatus = rec.status;
@@ -2380,14 +2390,19 @@
       });
     });
 
-    const waPhone = String(rec.phone || "").replace(/\D/g, "");
-    const targetWa = waPhone.length === 10 ? `91${waPhone}` : state.settings.whatsappNumber;
-    const replyMsg = `Hello ${rec.owner} (${rec.firm}), regarding RealAgriProducts Dealer Application Ref: ${rec.refId}. Please share your trade license/GSTIN copy for verification.`;
-    document.getElementById("dd-wa-link").href = `https://wa.me/${targetWa}?text=${encodeURIComponent(replyMsg)}`;
+    const syncWaHref = (phoneStr) => {
+      const digits = String(phoneStr || "").replace(/\D/g, "");
+      const targetWa = digits.length === 10 ? `91${digits}` : (digits.length >= 11 ? digits : state.settings.whatsappNumber);
+      const replyMsg = `Hello ${dName}, regarding your RealAgriProducts distributor inquiry (Ref: ${rec.refId}, ${dLoc}). Let us know a good time to discuss wholesale supply.`;
+      document.getElementById("dd-wa-link").href = `https://wa.me/${targetWa}?text=${encodeURIComponent(replyMsg)}`;
+    };
+    syncWaHref(rec.phone);
+    document.getElementById("dd-phone").addEventListener("input", (e) => syncWaHref(e.target.value));
 
     document.getElementById("btn-save-dealer-notes").onclick = () => {
+      const phone = document.getElementById("dd-phone").value.trim();
       const notes = document.getElementById("dd-internal-notes").value.trim();
-      persistDealerUpdate(refId, { status: pendingStatus, internalNotes: notes });
+      persistDealerUpdate(refId, { status: pendingStatus, phone, internalNotes: notes });
       renderChrome();
       renderDealers();
       closeDrawers();
@@ -2445,10 +2460,6 @@
     state.stockFilter = e.target.value;
     renderCatalog();
   });
-  document.getElementById("dealer-district-filter").addEventListener("change", (e) => {
-    state.dealerDistrict = e.target.value;
-    renderDealers();
-  });
   document.getElementById("btn-reset-catalog").addEventListener("click", () => {
     if (state.role !== "ADMIN") { toast("Switch to ADMIN role to reset catalog defaults"); return; }
     state.products = deepClone(DEFAULT_PRODUCTS);
@@ -2463,11 +2474,11 @@
     if (state.view === "catalog") {
       if (state.role === "ADMIN") openProductDrawer(null);
     } else if (state.view === "quotes") {
-      const rows = allQuotes().map((r) => [r.refId, formatDate(r.createdAt), r.firm, r.name, r.phone, r.district, r.tehsil, r.totalCases || "", r.totalMrp || "", r.status, r.internalNotes || ""]);
-      downloadCsv("realagri_quotes.csv", ["Ref ID", "Date", "Firm", "Contact", "Phone", "District", "Tehsil", "Cases", "Indicative MRP", "Status", "Internal Notes"], rows);
+      const rows = allQuotes().map((r) => [r.refId, formatDate(r.createdAt), r.firm, r.name, r.phone, r.district, r.tehsil, r.totalCases || "", quoteUnits(r) || "", r.status, r.internalNotes || ""]);
+      downloadCsv("realagri_quotes.csv", ["Ref ID", "Date", "Firm", "Contact", "Phone", "District", "Tehsil", "Cases", "Units", "Status", "Internal Notes"], rows);
     } else if (state.view === "dealers") {
-      const rows = allDealers().map((r) => [r.refId, formatDate(r.createdAt), r.firm, r.owner, r.phone, r.typeLabel || "", r.district, r.tehsil, (r.pickedLines || []).join("; "), r.license || "", r.status, r.internalNotes || ""]);
-      downloadCsv("realagri_dealers.csv", ["Ref ID", "Date", "Firm", "Proprietor", "Phone", "Type", "District", "Tehsil", "Product Lines", "License/GSTIN", "Status", "Internal Notes"], rows);
+      const rows = allDealers().map((r) => [r.refId, formatDate(r.createdAt), dealerDisplayName(r), dealerDisplayLocation(r), r.phone || "", r.status, r.internalNotes || ""]);
+      downloadCsv("realagri_dealers.csv", ["Ref ID", "Date", "Name", "Location", "Phone", "Status", "Internal Notes"], rows);
     } else {
       saveSettingsFromForm();
     }
@@ -2488,7 +2499,7 @@
   });
 
   document.getElementById("btn-add-variant").addEventListener("click", () => {
-    state.activeVariantRows.push({ id: `v${Date.now()}`, label: "1 L", short: "1L", mrp: 650, moq: 12, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" });
+    state.activeVariantRows.push({ id: `v${Date.now()}`, label: "1 L", short: "1L", mrp: "", moq: 12, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" });
     renderVariantRows();
   });
 
@@ -2510,7 +2521,7 @@
       id: v.id || `var-${i + 1}`,
       label: String(v.label || "1 L").trim(),
       short: String(v.label || "1L").replace(/\s+/g, "").slice(0, 6),
-      mrp: Math.max(1, Number(v.mrp || 1)),
+      mrp: v.mrp === "" || v.mrp == null ? "" : Math.max(0, Number(v.mrp || 0)),
       moq: Math.max(1, Number(v.moq || 1)),
       packType: v.packType || "bottle",
       unitEn: v.unitEn || "pcs / case",
