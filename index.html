@@ -464,6 +464,114 @@
     transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
   }
   .rm-override-btn:hover { background: #30373B; border-color: var(--gold); }
+
+  /* Daylight Cotton Ivory Botanical Atmosphere — sits strictly behind #FCFBF8 cards */
+  .ivory-contours {
+    position: absolute;
+    inset: -16px 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    transform: translate3d(0, var(--ivory-drift, 0px), 0);
+    will-change: transform;
+  }
+  .ivory-contours svg {
+    position: absolute;
+    right: -40px;
+    top: -10px;
+    width: min(760px, 120%);
+    height: auto;
+    opacity: 0.55;
+    display: block;
+  }
+  .ivory-contours-dealer svg {
+    right: auto;
+    left: -50px;
+    top: 8px;
+    width: min(680px, 115%);
+    opacity: 0.48;
+  }
+  .breeze-light .drift-leaf {
+    filter: drop-shadow(0 3px 6px rgba(47, 99, 39, 0.12));
+  }
+  .dl-l1 { top: 8%; width: 28px; height: 18px; opacity: 0.34; animation: rapLeafDriftA 18s linear -2.4s infinite; }
+  .dl-l2 { top: 30%; width: 24px; height: 15px; opacity: 0.26; animation: rapLeafDriftB 22s linear -8.6s infinite; }
+  .dl-l3 { top: 58%; width: 32px; height: 20px; opacity: 0.30; animation: rapLeafDriftA 19.5s linear -13.2s infinite; }
+  .dl-l4 { top: 86%; width: 26px; height: 16px; opacity: 0.32; animation: rapLeafDriftB 20.5s linear -17.1s infinite; }
+  .dl-d1 { top: 14%; width: 28px; height: 18px; opacity: 0.32; animation: rapLeafDriftB 19s linear -3.8s infinite; }
+  .dl-d2 { top: 48%; width: 22px; height: 14px; opacity: 0.24; animation: rapLeafDriftA 22.5s linear -11.4s infinite; }
+  .dl-d3 { top: 82%; width: 30px; height: 19px; opacity: 0.34; animation: rapLeafDriftB 17.5s linear -14.6s infinite; }
+
+  .mote-light {
+    background: #9E6E1E;
+    animation: rapMoteFloatLight 10.5s ease-in-out infinite;
+  }
+  .hm-l1 { left: 10%; top: 16%; width: 4px; height: 4px; animation-duration: 9.6s; animation-delay: -1.4s; }
+  .hm-l2 { left: 32%; top: 10%; width: 3px; height: 3px; animation-duration: 11.2s; animation-delay: -4.6s; }
+  .hm-l3 { left: 62%; top: 14%; width: 4px; height: 4px; animation-duration: 10.1s; animation-delay: -6.8s; }
+  .hm-l4 { left: 86%; top: 22%; width: 3px; height: 3px; animation-duration: 12.0s; animation-delay: -2.5s; }
+  .hm-l5 { left: 16%; top: 68%; width: 4px; height: 4px; animation-duration: 9.8s; animation-delay: -7.9s; }
+  .hm-l6 { left: 91%; top: 76%; width: 3px; height: 3px; animation-duration: 11.4s; animation-delay: -3.7s; }
+  .hm-d1 { left: 12%; top: 26%; width: 3px; height: 3px; animation-duration: 10.4s; animation-delay: -2.2s; }
+  .hm-d2 { left: 46%; top: 18%; width: 4px; height: 4px; animation-duration: 11.6s; animation-delay: -5.9s; }
+  .hm-d3 { left: 78%; top: 28%; width: 3px; height: 3px; animation-duration: 9.4s; animation-delay: -8.1s; }
+  .hm-d4 { left: 89%; top: 82%; width: 4px; height: 4px; animation-duration: 10.8s; animation-delay: -4.0s; }
+
+  @keyframes rapMoteFloatLight {
+    0%   { transform: translate3d(0px, 20px, 0) scale(0.75); opacity: 0; }
+    26%  { opacity: 0.34; }
+    64%  { opacity: 0.22; }
+    100% { transform: translate3d(40px, -58px, 0) scale(1.08); opacity: 0; }
+  }
+
+  .fs-cat-tr {
+    top: 12px;
+    bottom: auto;
+    right: 6px;
+    width: 78px;
+    height: 108px;
+    opacity: 0.16;
+    transform-origin: 60% 10%;
+    animation: rapWheatSwayAlt 6.4s ease-in-out -1.8s infinite;
+  }
+  .fs-dealer-bl {
+    left: 6px;
+    bottom: -4px;
+    width: 78px;
+    height: 108px;
+    opacity: 0.16;
+    animation: rapWheatSway 5.8s ease-in-out -1.4s infinite;
+  }
+  .fs-dealer-br {
+    right: 6px;
+    bottom: -4px;
+    width: 78px;
+    height: 108px;
+    opacity: 0.16;
+    animation: rapWheatSwayAlt 6.6s ease-in-out -3.2s infinite;
+  }
+  @media (min-width: 640px) {
+    .fs-cat-tr { top: 18px; right: 20px; width: 136px; height: 184px; opacity: 0.26; }
+    .fs-dealer-bl { left: 16px; width: 132px; height: 178px; opacity: 0.24; }
+    .fs-dealer-br { right: 16px; width: 136px; height: 184px; opacity: 0.28; }
+  }
+
+  .dealer-horizon-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    z-index: 2;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 0%, rgba(158, 110, 30, 0.42) 28%, rgba(47, 99, 39, 0.42) 72%, transparent 100%);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 700ms var(--ease);
+  }
+  .dealer-section.is-inview .dealer-horizon-bar {
+    transform: scaleX(1);
+  }
   @media (min-width: 768px) {
     .hero { padding: 56px 0 64px; }
   }
@@ -698,7 +806,13 @@
 
   /* Catalog Section — Cotton Ivory */
   .section {
+    position: relative;
+    overflow: hidden;
     padding: 56px 0;
+  }
+  .section > .rap-container {
+    position: relative;
+    z-index: 2;
   }
   @media (min-width: 768px) {
     .section { padding: 72px 0; }
@@ -1792,6 +1906,8 @@
     :root:not([data-motion="force"]) .breeze-layer,
     :root:not([data-motion="force"]) .hero-sun-sheen { display: none; }
     :root:not([data-motion="force"]) .hero-media-parallax { transform: none !important; }
+    :root:not([data-motion="force"]) .ivory-contours { transform: none !important; }
+    :root:not([data-motion="force"]) .dealer-horizon-bar { transform: scaleX(1); transition: none; }
     :root:not([data-motion="force"]) .rm-override-btn { display: inline-flex; }
   }
 </style>
@@ -1957,6 +2073,44 @@
 
     <!-- Catalog Section -->
     <section class="section" id="catalog">
+      <div class="ivory-contours" aria-hidden="true">
+        <svg viewBox="0 0 760 440" fill="none">
+          <path d="M120 -18C260 46 390 108 552 86C654 72 722 44 792 54" stroke="#D6CBB8" stroke-width="1.25"/>
+          <path d="M74 28C226 98 378 164 560 138C666 122 730 96 798 110" stroke="rgba(158, 110, 30, 0.22)" stroke-width="1.1"/>
+          <path d="M16 96C188 176 368 238 564 204C668 186 734 162 802 178" stroke="#D6CBB8" stroke-width="1.15"/>
+          <path d="M-24 176C166 260 356 318 576 276C674 258 738 236 806 252" stroke="rgba(158, 110, 30, 0.18)" stroke-width="1.05"/>
+        </svg>
+      </div>
+      <div class="breeze-layer breeze-back breeze-light" id="catalog-breeze" aria-hidden="true">
+        <svg class="drift-leaf dl-l1" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+          <path d="M5 11C10 3.5 23 3.5 32 11C23 18.5 10 18.5 5 11Z" fill="#2F6327"/>
+          <path d="M1.5 11H28M12 11L17 7.3M16.5 11L21.5 14.7M21.5 11L25 8.5" stroke="rgba(252,251,248,0.62)" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+        <svg class="drift-leaf dl-l2" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+          <path d="M5 11C10 3.5 23 3.5 32 11C23 18.5 10 18.5 5 11Z" fill="#9E6E1E"/>
+          <path d="M1.5 11H28M12 11L17 7.3M16.5 11L21.5 14.7M21.5 11L25 8.5" stroke="rgba(252,251,248,0.6)" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+        <svg class="drift-leaf dl-l3" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+          <path d="M5 11C10 3.5 23 3.5 32 11C23 18.5 10 18.5 5 11Z" fill="#3E7B32"/>
+          <path d="M1.5 11H28M12 11L17 7.3M16.5 11L21.5 14.7M21.5 11L25 8.5" stroke="rgba(252,251,248,0.6)" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+        <svg class="drift-leaf dl-l4" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+          <path d="M5 11C10 3.5 23 3.5 32 11C23 18.5 10 18.5 5 11Z" fill="#B8862D"/>
+          <path d="M1.5 11H28M12 11L17 7.3M16.5 11L21.5 14.7M21.5 11L25 8.5" stroke="rgba(252,251,248,0.62)" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+        <span class="harvest-mote mote-light hm-l1"></span>
+        <span class="harvest-mote mote-light hm-l2"></span>
+        <span class="harvest-mote mote-light hm-l3"></span>
+        <span class="harvest-mote mote-light hm-l4"></span>
+        <span class="harvest-mote mote-light hm-l5"></span>
+        <span class="harvest-mote mote-light hm-l6"></span>
+        <svg class="field-stalks fs-cat-tr" viewBox="0 0 124 170" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M98 0C96 42 86 86 70 132" stroke="#9E6E1E" stroke-width="1.5"/>
+          <path d="M89 54c9 2 15 8 14 16-8-1-14-8-14-16Zm-3 18c-9 3-13 11-12 19 8-3 13-11 12-19Zm-5 19c8 2 13 9 12 17-8-2-13-9-12-17Zm-4 17c-8 3-12 10-11 18 8-3 12-10 11-18ZM70 132l-5 12M73 126l7 10" stroke="#9E6E1E" stroke-width="1.3"/>
+          <path d="M52 0C54 34 62 66 72 98" stroke="#2F6327" stroke-width="1.4"/>
+          <path d="M58 42c8 1 14 7 13 15-8-1-13-7-13-15Zm5 22c-8 3-11 9-9 16 7-2 10-9 9-16Zm9 34c5 8 3 17-4 21-4-7-3-16 4-21Z" stroke="#2F6327" stroke-width="1.25"/>
+        </svg>
+      </div>
       <div class="rap-container">
         <div class="section-head">
           <p class="eyebrow" data-i18n="cat_eyebrow">Wholesale rate ledger</p>
@@ -1996,6 +2150,44 @@
 
     <!-- Become a Dealer Section -->
     <section class="section dealer-section" id="dealer">
+      <div class="dealer-horizon-bar" aria-hidden="true"></div>
+      <div class="ivory-contours ivory-contours-dealer" aria-hidden="true">
+        <svg viewBox="0 0 680 380" fill="none">
+          <path d="M-30 58C124 12 284 44 434 114C540 162 612 184 708 164" stroke="#D6CBB8" stroke-width="1.2"/>
+          <path d="M-36 126C136 74 300 106 456 178C560 226 626 244 716 226" stroke="rgba(158, 110, 30, 0.24)" stroke-width="1.05"/>
+          <path d="M-42 204C144 150 318 182 478 250C574 292 634 306 720 292" stroke="#D6CBB8" stroke-width="1.15"/>
+        </svg>
+      </div>
+      <div class="breeze-layer breeze-back breeze-light" id="dealer-breeze" aria-hidden="true">
+        <svg class="drift-leaf dl-d1" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+          <path d="M5 11C10 3.5 23 3.5 32 11C23 18.5 10 18.5 5 11Z" fill="#3E7B32"/>
+          <path d="M1.5 11H28M12 11L17 7.3M16.5 11L21.5 14.7M21.5 11L25 8.5" stroke="rgba(252,251,248,0.62)" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+        <svg class="drift-leaf dl-d2" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+          <path d="M5 11C10 3.5 23 3.5 32 11C23 18.5 10 18.5 5 11Z" fill="#9E6E1E"/>
+          <path d="M1.5 11H28M12 11L17 7.3M16.5 11L21.5 14.7M21.5 11L25 8.5" stroke="rgba(252,251,248,0.6)" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+        <svg class="drift-leaf dl-d3" viewBox="0 0 36 22" fill="none" aria-hidden="true">
+          <path d="M5 11C10 3.5 23 3.5 32 11C23 18.5 10 18.5 5 11Z" fill="#2F6327"/>
+          <path d="M1.5 11H28M12 11L17 7.3M16.5 11L21.5 14.7M21.5 11L25 8.5" stroke="rgba(252,251,248,0.62)" stroke-width="1" stroke-linecap="round"/>
+        </svg>
+        <span class="harvest-mote mote-light hm-d1"></span>
+        <span class="harvest-mote mote-light hm-d2"></span>
+        <span class="harvest-mote mote-light hm-d3"></span>
+        <span class="harvest-mote mote-light hm-d4"></span>
+        <svg class="field-stalks fs-dealer-bl" viewBox="0 0 112 156" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M24 156C25 116 32 76 46 32" stroke="#9E6E1E" stroke-width="1.5"/>
+          <path d="M31 102c-9-1-15-7-15-15 8 1 14 7 15 15Zm2-16c9-3 13-11 12-19-8 3-13 11-12 19Zm5-18c-8-2-13-8-12-16 8 2 13 8 12 16Zm3-14c8-3 12-10 11-18-8 3-12 10-11 18ZM46 32l4-11M44 37l-7-9" stroke="#9E6E1E" stroke-width="1.3"/>
+          <path d="M62 156C63 122 57 92 48 64" stroke="#2F6327" stroke-width="1.4"/>
+          <path d="M58 118c-8-1-13-7-12-14 7 1 12 7 12 14Zm-4-20c8-3 11-9 9-16-7 2-10 9-9 16Zm-6-34c-5-8-3-16 3-20 4 7 3 15-3 20Z" stroke="#2F6327" stroke-width="1.25"/>
+        </svg>
+        <svg class="field-stalks fs-dealer-br" viewBox="0 0 124 170" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M98 170C97 126 88 82 72 34" stroke="#9E6E1E" stroke-width="1.5"/>
+          <path d="M90 112c9-2 15-8 14-16-8 1-14 8-14 16Zm-3-18c-9-3-13-11-12-19 8 3 13 11 12 19Zm-5-19c8-2 13-9 12-17-8 2-13 9-12 17Zm-4-17c-8-3-12-10-11-18 8 3 12 10 11 18ZM72 34l-5-12M75 40l7-10" stroke="#9E6E1E" stroke-width="1.3"/>
+          <path d="M52 170C53 134 61 102 72 70" stroke="#2F6327" stroke-width="1.4"/>
+          <path d="M58 128c8-1 14-7 13-15-8 1-13 7-13 15Zm5-22c-8-3-11-9-9-16 7 2 10 9 9 16Zm9-36c5-8 3-17-4-21-4 7-3 16 4 21Z" stroke="#2F6327" stroke-width="1.25"/>
+        </svg>
+      </div>
       <div class="rap-container dealer-grid">
         <div class="dealer-terms">
           <div class="section-head" style="margin-bottom:0">
@@ -3928,6 +4120,8 @@ var HL = (() => {
     const breezeBack = document.getElementById("hero-breeze-back");
     const breezeFront = document.getElementById("hero-breeze-front");
     const parallaxEl = document.getElementById("hero-media-parallax");
+    const ivoryContours = document.querySelectorAll(".ivory-contours");
+    const dealerSection = document.getElementById("dealer");
     const overrideBtn = document.getElementById("btn-enable-motion");
 
     const finePointer = matchMedia("(pointer: fine)").matches;
@@ -3940,15 +4134,44 @@ var HL = (() => {
     }
 
     function syncParallax() {
-      if (!parallaxEl) return;
-      if (prefersReduced()) {
-        parallaxEl.style.transform = "";
-        return;
-      }
+      const reduced = prefersReduced();
       const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
-      const t = Math.min(Math.max(scrollY / Math.max(heroHeight, 1), 0), 1);
-      const scrollShiftY = t * 34;
-      parallaxEl.style.transform = `translate3d(${ptrX.toFixed(2)}px, ${(scrollShiftY + ptrY).toFixed(2)}px, 0) scale(1.10)`;
+      if (parallaxEl) {
+        if (reduced) {
+          parallaxEl.style.transform = "";
+        } else {
+          const t = Math.min(Math.max(scrollY / Math.max(heroHeight, 1), 0), 1);
+          const scrollShiftY = t * 34;
+          parallaxEl.style.transform = `translate3d(${ptrX.toFixed(2)}px, ${(scrollShiftY + ptrY).toFixed(2)}px, 0) scale(1.10)`;
+        }
+      }
+      if (ivoryContours.length) {
+        if (reduced) {
+          ivoryContours.forEach((el) => el.style.setProperty("--ivory-drift", "0px"));
+        } else {
+          const docMax = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+          const docT = Math.min(Math.max(scrollY / docMax, 0), 1);
+          const drift = `${(-14 + docT * 28).toFixed(2)}px`;
+          ivoryContours.forEach((el) => el.style.setProperty("--ivory-drift", drift));
+        }
+      }
+    }
+
+    if (dealerSection) {
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting || (entry.rootBounds && entry.rootBounds.height === 0)) {
+              dealerSection.classList.add("is-inview");
+              io.disconnect();
+              break;
+            }
+          }
+        }, { threshold: 0.08 });
+        io.observe(dealerSection);
+      } else {
+        dealerSection.classList.add("is-inview");
+      }
     }
 
     function setWindVars(el, x, y) {
