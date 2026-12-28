@@ -1,0 +1,2582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RealAgriProducts — Operations Console (/admin)</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E2225'/%3E%3Cpath d='M7 24h18M9 20h14M16 24V11M16 13c-3 0-5-2.2-5-5 3 0 5 2.2 5 5Zm0 2c3 0 5-2.2 5-5-3 0-5 2.2-5 5Z' fill='none' stroke='%23D4A24C' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: #F4EFE6;
+    color: #1B2023;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .admin-shell {
+    --slate-deep: #1E2225;
+    --slate-bar: #16191B;
+    --slate-elev: #272D30;
+    --slate-line: #3A4145;
+    --ivory: #F4EFE6;
+    --card: #FCFBF8;
+    --warm-line: #E0D8C8;
+    --gold: #D4A24C;
+    --gold-dark: #9E6E1E;
+    --leaf: #2F6327;
+    --leaf-bright: #3E7B32;
+    --wa: #1F8A4C;
+    --wa-hover: #1A7641;
+    --ink: #1B2023;
+    --muted: #565E61;
+    --dark-ink: #FCFBF8;
+    --dark-sec: #C9C4BA;
+    --dark-muted: #9A968C;
+    --danger: #9B2C2C;
+    --danger-bg: #FBEAEA;
+    --ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", "Noto Serif Devanagari", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", "Kohinoor Devanagari", sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    display: flex;
+    min-height: 100vh;
+    background: var(--ivory);
+    color: var(--ink);
+    position: relative;
+    overflow-x: clip;
+  }
+
+  .admin-shell :focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+  .sidebar :focus-visible, .login-card :focus-visible { outline-color: var(--gold); }
+
+  .serif { font-family: var(--serif); font-weight: 400; letter-spacing: -0.02em; }
+  .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  .ico { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+
+  /* ---------------- Sidebar ---------------- */
+  .sidebar-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background: rgba(22, 25, 27, 0.56);
+  }
+  .sidebar-backdrop.is-open { display: block; }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    width: 256px;
+    background: var(--slate-deep);
+    color: var(--dark-ink);
+    border-right: 1px solid var(--slate-line);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(-100%);
+    transition: transform 220ms var(--ease);
+  }
+  .sidebar.is-open { transform: translateX(0); }
+  @media (min-width: 1024px) {
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      flex-shrink: 0;
+      transform: none;
+    }
+    .sidebar-backdrop { display: none !important; }
+  }
+
+  .sb-head {
+    padding: 18px 18px 16px;
+    border-bottom: 1px solid var(--slate-line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .sb-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    text-decoration: none;
+    color: var(--dark-ink);
+  }
+  .sb-mark { width: 22px; height: 22px; color: var(--gold); flex-shrink: 0; }
+  .sb-wordmark { display: block; font-family: var(--serif); font-size: 16.5px; line-height: 1.1; }
+  .sb-sub { display: block; font-family: var(--mono); font-size: 11px; color: var(--dark-muted); margin-top: 2px; }
+  .sb-close {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--slate-line);
+    background: transparent;
+    color: var(--dark-sec);
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  @media (min-width: 1024px) { .sb-close { display: none; } }
+
+  .sb-nav {
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    overflow-y: auto;
+  }
+  .sb-group-label {
+    font-size: 11px;
+    color: var(--dark-muted);
+    padding: 6px 10px 4px;
+    font-weight: 500;
+  }
+  .sb-link {
+    position: relative;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--dark-sec);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    font-weight: 500;
+    padding: 10px 12px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 150ms var(--ease), color 150ms var(--ease);
+  }
+  .sb-link:hover { background: rgba(255, 255, 255, 0.05); color: var(--dark-ink); }
+  .sb-link.is-active {
+    background: var(--slate-bar);
+    color: var(--dark-ink);
+  }
+  .sb-link.is-active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: var(--gold);
+  }
+  .sb-link-left { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+  .sb-link.is-active .ico { color: var(--gold); }
+  .sb-badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1;
+    padding: 3px 7px;
+    border-radius: 999px;
+    background: var(--slate-elev);
+    color: var(--dark-sec);
+    font-variant-numeric: tabular-nums;
+  }
+  .sb-badge.is-gold {
+    background: rgba(212, 162, 76, 0.18);
+    color: var(--gold);
+  }
+
+  .sb-foot {
+    padding: 14px;
+    border-top: 1px solid var(--slate-line);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .role-box {
+    background: var(--slate-bar);
+    border: 1px solid var(--slate-line);
+    border-radius: 8px;
+    padding: 8px;
+  }
+  .role-caption {
+    font-size: 11px;
+    color: var(--dark-muted);
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .role-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .role-btn {
+    border: 0;
+    background: transparent;
+    color: var(--dark-sec);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    height: 28px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 150ms var(--ease), color 150ms var(--ease);
+  }
+  .role-btn[aria-pressed="true"] {
+    background: var(--slate-elev);
+    color: var(--gold);
+  }
+  .sb-util {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 7px;
+    border: 1px solid var(--slate-line);
+    background: transparent;
+    color: var(--dark-sec);
+    text-decoration: none;
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    width: 100%;
+    transition: border-color 150ms var(--ease), color 150ms var(--ease);
+  }
+  .sb-util:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ---------------- Main Area ---------------- */
+  .main-col {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: var(--card);
+    border-bottom: 1px solid var(--warm-line);
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  @media (min-width: 768px) { .topbar { padding: 14px 24px; flex-wrap: nowrap; } }
+  .tb-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .menu-btn {
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--warm-line);
+    border-radius: 8px;
+    background: var(--ivory);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  @media (min-width: 1024px) { .menu-btn { display: none; } }
+  .page-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 20px;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  @media (min-width: 768px) { .page-title { font-size: 22px; } }
+  .role-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--warm-line);
+    background: var(--ivory);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .role-pill.is-admin { border-color: rgba(158, 110, 30, 0.4); color: var(--gold-dark); }
+
+  .tb-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+  }
+  @media (min-width: 768px) { .tb-right { width: auto; flex-shrink: 0; } }
+
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+  }
+  @media (min-width: 768px) { .search-wrap { width: 230px; flex: 0 0 230px; } }
+  .search-ico {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .search-input {
+    width: 100%;
+    height: 36px;
+    padding: 0 10px 0 32px;
+    border: 1px solid var(--warm-line);
+    border-radius: 8px;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+  }
+  @media (min-width: 640px) { .search-input { font-size: 13.5px; } }
+  .search-input:focus { background: var(--card); border-color: var(--leaf); outline: none; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--slate-deep); color: var(--dark-ink); }
+  .btn-primary:hover:not(:disabled) { background: var(--slate-elev); }
+  .btn-leaf { background: var(--leaf); color: #FCFBF8; }
+  .btn-leaf:hover:not(:disabled) { background: var(--leaf-bright); }
+  .btn-wa { background: var(--wa); color: #FCFBF8; }
+  .btn-wa:hover:not(:disabled) { background: var(--wa-hover); }
+  .btn-outline {
+    background: var(--card);
+    border-color: var(--warm-line);
+    color: var(--ink);
+  }
+  .btn-outline:hover:not(:disabled) { border-color: var(--leaf); color: var(--leaf); }
+  .btn-danger {
+    background: var(--danger-bg);
+    border-color: rgba(155, 44, 44, 0.25);
+    color: var(--danger);
+  }
+  .btn-sm { height: 30px; padding: 0 10px; font-size: 12.5px; border-radius: 6px; }
+
+  .workspace {
+    padding: 18px 16px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  @media (min-width: 768px) { .workspace { padding: 24px 24px 48px; gap: 20px; } }
+
+  /* KPI Summary Strip */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (min-width: 900px) {
+    .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--warm-line);
+    border-radius: 10px;
+    padding: 14px 16px;
+    min-width: 0;
+  }
+  .kpi-label {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .kpi-val {
+    margin: 4px 0 2px;
+    font-size: 24px;
+    line-height: 1.15;
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-sub {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Notices & Filter Bar */
+  .notice-bar {
+    background: rgba(158, 110, 30, 0.08);
+    border: 1px solid rgba(158, 110, 30, 0.3);
+    color: #5C3F0E;
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--warm-line);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .filter-bar {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--warm-line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .pill-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow-x: auto;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+  .pill-row::-webkit-scrollbar { display: none; }
+  .pill {
+    border: 1px solid var(--warm-line);
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+  }
+  .pill[aria-pressed="true"] {
+    background: var(--slate-deep);
+    border-color: var(--slate-deep);
+    color: var(--dark-ink);
+  }
+  .filter-select {
+    height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--warm-line);
+    border-radius: 6px;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+  }
+  @media (min-width: 640px) { .filter-select { font-size: 12.5px; } }
+  .text-link {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: var(--leaf);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
+
+  /* Responsive Ledger Table (stacks into cards below 768px) */
+  .ledger-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .ledger-table thead th {
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    background: #F8F4EC;
+    border-bottom: 1px solid var(--warm-line);
+    padding: 10px 14px;
+    white-space: nowrap;
+  }
+  .ledger-table tbody td {
+    padding: 13px 14px;
+    border-bottom: 1px solid var(--warm-line);
+    vertical-align: middle;
+  }
+  .ledger-table tbody tr:last-child td { border-bottom: 0; }
+  .ledger-table tbody tr:hover { background: #FAF6EE; }
+
+  @media (max-width: 767px) {
+    .ledger-table, .ledger-table tbody, .ledger-table tr, .ledger-table td { display: block; width: 100%; }
+    .ledger-table thead { display: none; }
+    .ledger-table tbody tr {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--warm-line);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ledger-table tbody tr:last-child { border-bottom: 0; }
+    .ledger-table tbody td {
+      padding: 0;
+      border-bottom: 0;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .ledger-table tbody td::before {
+      content: attr(data-label);
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .ledger-table tbody td.cell-primary {
+      display: block;
+    }
+    .ledger-table tbody td.cell-primary::before { display: none; }
+    .ledger-table tbody td.cell-action {
+      padding-top: 6px;
+      border-top: 1px dashed var(--warm-line);
+      justify-content: flex-end;
+    }
+    .ledger-table tbody td.cell-action::before { display: none; }
+  }
+
+  /* Product cell */
+  .sku-cell { display: flex; align-items: flex-start; gap: 12px; min-width: 0; }
+  .pack-thumb {
+    width: 46px;
+    height: 54px;
+    border-radius: 6px;
+    background: var(--ivory);
+    border: 1px solid var(--warm-line);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 4px;
+  }
+  .sku-title { margin: 0; font-weight: 600; font-size: 13.5px; color: var(--ink); line-height: 1.3; }
+  .sku-hi { margin: 2px 0 0; font-size: 12px; color: var(--muted); line-height: 1.3; }
+  .sku-spec { margin: 3px 0 0; font-family: var(--mono); font-size: 11px; color: var(--gold-dark); }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 4px; }
+  .mini-chip {
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--ivory);
+    border: 1px solid var(--warm-line);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .mini-chip.is-live {
+    background: rgba(47, 99, 39, 0.1);
+    border-color: rgba(47, 99, 39, 0.3);
+    color: var(--leaf);
+    font-weight: 500;
+  }
+
+  /* Status Badges */
+  .st-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .st-dot { width: 6px; height: 6px; border-radius: 999px; background: currentColor; }
+  .st-new { background: rgba(158, 110, 30, 0.14); color: #7C5310; }
+  .st-wa, .st-contacted { background: rgba(31, 138, 76, 0.12); color: #166B3A; }
+  .st-converted, .st-approved, .st-in { background: rgba(47, 99, 39, 0.14); color: #26511F; }
+  .st-seasonal { background: rgba(212, 162, 76, 0.18); color: #7C5310; }
+  .st-closed, .st-out, .st-archived { background: rgba(86, 94, 97, 0.14); color: #434A4D; }
+  .st-declined { background: var(--danger-bg); color: var(--danger); }
+
+  .stock-select {
+    height: 30px;
+    padding: 0 8px;
+    border-radius: 6px;
+    border: 1px solid var(--warm-line);
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+  }
+  @media (min-width: 640px) { .stock-select { font-size: 12px; } }
+  .stock-select:disabled { opacity: 0.55; cursor: not-allowed; }
+
+  .empty-row {
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13.5px;
+  }
+
+  /* Settings Grid */
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  @media (min-width: 960px) {
+    .settings-grid { grid-template-columns: 1.1fr 0.9fr; }
+  }
+  .settings-card {
+    background: var(--card);
+    border: 1px solid var(--warm-line);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .settings-card h2 {
+    margin: 0;
+    font-family: var(--serif);
+    font-size: 19px;
+    color: var(--ink);
+  }
+  .settings-card p.desc {
+    margin: -8px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .banner-preview {
+    background: var(--slate-bar);
+    color: var(--dark-ink);
+    border: 1px solid var(--slate-line);
+    border-radius: 8px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+  }
+  .banner-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--gold);
+    flex-shrink: 0;
+  }
+
+  /* Form Controls */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  @media (min-width: 560px) { .form-grid.cols-2 { grid-template-columns: 1fr 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+  .field label, .field-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .input, .textarea, .select {
+    width: 100%;
+    border: 1px solid var(--warm-line);
+    border-radius: 8px;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    padding: 8px 11px;
+  }
+  @media (min-width: 640px) { .input, .textarea, .select { font-size: 13.5px; } }
+  .input, .select { height: 38px; }
+  .textarea { min-height: 78px; resize: vertical; }
+  .input:focus, .textarea:focus, .select:focus {
+    background: var(--card);
+    border-color: var(--leaf);
+    outline: none;
+  }
+  .input:disabled, .textarea:disabled, .select:disabled { opacity: 0.6; cursor: not-allowed; }
+  .check-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .check-row input { width: 16px; height: 16px; accent-color: var(--leaf); }
+
+  /* Slide-Over Drawers */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(22, 25, 27, 0.52);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms var(--ease);
+  }
+  .drawer-backdrop.is-open { opacity: 1; pointer-events: auto; }
+  .drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 65;
+    width: 100%;
+    max-width: 560px;
+    background: var(--card);
+    border-left: 1px solid var(--warm-line);
+    display: flex;
+    flex-direction: column;
+    visibility: hidden;
+    transform: translateX(100%);
+    transition: transform 240ms var(--ease), visibility 0s linear 240ms;
+    box-shadow: none;
+  }
+  .drawer.is-open {
+    visibility: visible;
+    transform: translateX(0);
+    transition: transform 240ms var(--ease), visibility 0s linear 0s;
+    box-shadow: -12px 0 36px rgba(22, 25, 27, 0.16);
+  }
+  .drawer-head {
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--warm-line);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #F8F4EC;
+  }
+  .drawer-title { margin: 0; font-family: var(--serif); font-size: 20px; color: var(--ink); }
+  .drawer-sub { margin: 2px 0 0; font-family: var(--mono); font-size: 11.5px; color: var(--gold-dark); }
+  .drawer-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--warm-line);
+    background: var(--card);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .drawer-body {
+    padding: 18px 20px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .drawer-foot {
+    padding: 14px 20px;
+    border-top: 1px solid var(--warm-line);
+    background: #F8F4EC;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .variant-row-edit {
+    border: 1px solid var(--warm-line);
+    background: var(--ivory);
+    border-radius: 8px;
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (min-width: 520px) {
+    .variant-row-edit { grid-template-columns: 1.15fr 0.9fr 0.9fr 0.75fr auto; align-items: end; }
+  }
+  .variant-row-edit input[type="number"] { -moz-appearance: textfield; }
+  .variant-row-edit input[type="number"]::-webkit-outer-spin-button,
+  .variant-row-edit input[type="number"]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .crop-dosage-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .crop-dosage-item {
+    border: 1px solid var(--warm-line);
+    background: var(--ivory);
+    border-radius: 8px;
+    padding: 9px 10px;
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    gap: 8px;
+    align-items: center;
+  }
+  @media (min-width: 520px) {
+    .crop-dosage-item { grid-template-columns: 108px 1fr 1fr; }
+  }
+  .detail-block {
+    background: var(--ivory);
+    border: 1px solid var(--warm-line);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .detail-kv {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    font-size: 13px;
+  }
+  .detail-k { display: block; font-size: 11px; color: var(--muted); font-weight: 600; }
+  .detail-v { display: block; color: var(--ink); margin-top: 2px; word-break: break-word; }
+  .draft-pre {
+    margin: 0;
+    white-space: pre-wrap;
+    font-family: var(--mono);
+    font-size: 12px;
+    line-height: 1.45;
+    color: var(--ink);
+  }
+  .workflow-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .wf-btn {
+    height: 32px;
+    padding: 0 11px;
+    border-radius: 6px;
+    border: 1px solid var(--warm-line);
+    background: var(--card);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .wf-btn[aria-pressed="true"] {
+    background: var(--slate-deep);
+    border-color: var(--slate-deep);
+    color: var(--gold);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    transform: translate(-50%, 16px);
+    z-index: 90;
+    background: var(--slate-deep);
+    color: var(--dark-ink);
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms var(--ease), transform 180ms var(--ease);
+    white-space: nowrap;
+    max-width: calc(100vw - 32px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .toast.is-show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* Login / Lock Overlay */
+  .login-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--slate-deep);
+    color: var(--dark-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .login-card {
+    width: 100%;
+    max-width: 400px;
+    background: var(--slate-elev);
+    border: 1px solid var(--slate-line);
+    border-radius: 14px;
+    padding: 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .login-brand { display: flex; align-items: center; gap: 10px; }
+  .login-title { margin: 0; font-family: var(--serif); font-size: 24px; color: var(--dark-ink); }
+  .login-sub { margin: -8px 0 0; font-size: 13px; color: var(--dark-sec); }
+  .login-card label { color: var(--dark-sec); font-size: 12px; font-weight: 500; }
+  .login-input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border-radius: 8px;
+    border: 1px solid var(--slate-line);
+    background: var(--slate-bar);
+    color: var(--dark-ink);
+    font-family: var(--sans);
+    font-size: 16px;
+  }
+  @media (min-width: 640px) { .login-input { font-size: 14px; } }
+  .login-note {
+    font-size: 12px;
+    color: var(--dark-muted);
+    background: var(--slate-bar);
+    border: 1px solid var(--slate-line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 0;
+  }
+  .btn-gold { background: var(--gold); color: #16191B; height: 42px; font-size: 14px; font-weight: 600; }
+  .btn-gold:hover { background: #DFB15E; }
+
+  .items-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .items-table th { text-align: left; color: var(--muted); font-weight: 600; padding: 6px 4px; border-bottom: 1px solid var(--warm-line); }
+  .items-table td { padding: 7px 4px; border-bottom: 1px solid rgba(224,216,200,0.6); font-variant-numeric: tabular-nums; }
+  .items-table tr:last-child td { border-bottom: 0; }
+  .num-r { text-align: right; }
+</style>
+</head>
+<body>
+<div class="admin-shell" id="app">
+  <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+  <!-- Left Operations Sidebar -->
+  <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
+    <div class="sb-head">
+      <a class="sb-brand" href="./index.html">
+        <svg class="sb-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 18h16"/>
+          <path d="M6 14h12"/>
+          <path d="M12 18V8"/>
+          <path d="M12 10c-2.5 0-4-1.8-4-4 2.5 0 4 1.8 4 4Z"/>
+          <path d="M12 12c2.5 0 4-1.8 4-4-2.5 0-4 1.8-4 4Z"/>
+        </svg>
+        <span>
+          <span class="sb-wordmark">RealAgriProducts</span>
+          <span class="sb-sub">Operations · /admin</span>
+        </span>
+      </a>
+      <button type="button" class="sb-close" id="btn-sb-close" aria-label="Close navigation">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <nav class="sb-nav">
+      <div class="sb-group-label">Phase 1 Modules</div>
+      <button type="button" class="sb-link is-active" data-nav="catalog">
+        <span class="sb-link-left">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <span>Product catalog</span>
+        </span>
+        <span class="sb-badge" id="nav-count-catalog">8</span>
+      </button>
+      <button type="button" class="sb-link" data-nav="quotes">
+        <span class="sb-link-left">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+          <span>Bulk quotes</span>
+        </span>
+        <span class="sb-badge is-gold" id="nav-count-quotes">0</span>
+      </button>
+      <button type="button" class="sb-link" data-nav="dealers">
+        <span class="sb-link-left">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          <span>Dealer applications</span>
+        </span>
+        <span class="sb-badge is-gold" id="nav-count-dealers">0</span>
+      </button>
+      <button type="button" class="sb-link" data-nav="settings">
+        <span class="sb-link-left">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Business settings</span>
+        </span>
+      </button>
+    </nav>
+
+    <div class="sb-foot">
+      <div class="role-box">
+        <p class="role-caption"><span>Preview role (RBAC)</span><span class="mono">JWT</span></p>
+        <div class="role-switch" role="group" aria-label="Active preview role">
+          <button type="button" class="role-btn" data-role="ADMIN" aria-pressed="true">ADMIN</button>
+          <button type="button" class="role-btn" data-role="STAFF" aria-pressed="false">STAFF</button>
+        </div>
+      </div>
+      <a class="sb-util" href="./index.html">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+        <span>Open public site</span>
+      </a>
+      <button type="button" class="sb-util" id="btn-lock-console">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        <span>Lock / Sign-in view</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="main-col">
+    <header class="topbar">
+      <div class="tb-left">
+        <button type="button" class="menu-btn" id="btn-menu-toggle" aria-label="Open navigation">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <h1 class="page-title" id="topbar-title">Product catalog</h1>
+        <span class="role-pill is-admin" id="topbar-role-pill">ADMIN</span>
+      </div>
+      <div class="tb-right">
+        <div class="search-wrap" id="search-wrap">
+          <svg class="ico search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" class="search-input" id="admin-search" placeholder="Search SKUs or quotes" autocomplete="off">
+        </div>
+        <button type="button" class="btn btn-leaf" id="btn-topbar-action">+ Add formulation</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Live Operations Summary Strip -->
+      <section class="kpi-grid" aria-label="Operations summary">
+        <div class="kpi-card">
+          <p class="kpi-label">Active SKUs</p>
+          <p class="kpi-val" id="kpi-skus">8</p>
+          <p class="kpi-sub" id="kpi-skus-sub">6 in stock · 2 seasonal</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">New bulk quotes</p>
+          <p class="kpi-val" id="kpi-quotes">0</p>
+          <p class="kpi-sub" id="kpi-quotes-sub">0 pending cases</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Dealer applications</p>
+          <p class="kpi-val" id="kpi-dealers">0</p>
+          <p class="kpi-sub" id="kpi-dealers-sub">Across MP districts</p>
+        </div>
+        <div class="kpi-card">
+          <p class="kpi-label">Dispatch desk</p>
+          <p class="kpi-val mono" style="font-size:18px; padding-top:4px;" id="kpi-wa">+91 98260 00000</p>
+          <p class="kpi-sub" id="kpi-banner-sub">Banner: Off</p>
+        </div>
+      </section>
+
+      <div class="notice-bar" id="staff-notice" hidden>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>Viewing as STAFF: quote and dealer follow-ups are editable, while catalog archiving/stock overrides and business settings require ADMIN access.</span>
+      </div>
+
+      <!-- VIEW 1: Product & Rate Catalog CRUD -->
+      <section id="view-catalog" class="panel" aria-label="Product catalog management">
+        <div class="filter-bar">
+          <div class="pill-row" id="cat-filter-pills" role="group" aria-label="Filter by product line"></div>
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <select class="filter-select" id="cat-stock-filter" aria-label="Filter by stock status">
+              <option value="all">All stock states</option>
+              <option value="in">In stock</option>
+              <option value="seasonal">Seasonal</option>
+              <option value="out">Out of stock</option>
+              <option value="archived">Archived</option>
+            </select>
+            <button type="button" class="text-link" id="btn-reset-catalog">Reset defaults</button>
+          </div>
+        </div>
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Formulation (EN / हिंदी)</th>
+              <th>Category &amp; crops</th>
+              <th>Pack variants &amp; MRP</th>
+              <th>Stock status</th>
+              <th style="text-align:right;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="catalog-tbody"></tbody>
+        </table>
+      </section>
+
+      <!-- VIEW 2: Bulk Quotes (RAP-Q) -->
+      <section id="view-quotes" class="panel" hidden aria-label="Bulk quote inquiry log">
+        <div class="filter-bar">
+          <div class="pill-row" id="quote-status-pills" role="group" aria-label="Filter quotes by status"></div>
+          <span class="mono" style="font-size:12px; color:var(--muted);" id="quote-list-count"></span>
+        </div>
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Reference &amp; date</th>
+              <th>Firm &amp; contact</th>
+              <th>District / tehsil</th>
+              <th>Order summary</th>
+              <th>Status</th>
+              <th style="text-align:right;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="quotes-tbody"></tbody>
+        </table>
+      </section>
+
+      <!-- VIEW 3: Dealer Applications (RAP-D) -->
+      <section id="view-dealers" class="panel" hidden aria-label="Dealer applications">
+        <div class="filter-bar">
+          <div class="pill-row" id="dealer-status-pills" role="group" aria-label="Filter dealer applications by status"></div>
+          <select class="filter-select" id="dealer-district-filter" aria-label="Filter by MP district"></select>
+        </div>
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>Reference &amp; date</th>
+              <th>Firm &amp; proprietor</th>
+              <th>Location</th>
+              <th>Lines &amp; license</th>
+              <th>Status</th>
+              <th style="text-align:right;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="dealers-tbody"></tbody>
+        </table>
+      </section>
+
+      <!-- VIEW 4: Quick Business Settings -->
+      <section id="view-settings" hidden aria-label="Quick business settings">
+        <form id="settings-form" class="settings-grid">
+          <div class="settings-card">
+            <h2>Wholesale contact &amp; dispatch</h2>
+            <p class="desc">Updates Call links, WhatsApp drafts, and footer dispatch address live on the public prototype in this browser.</p>
+            <div class="form-grid cols-2">
+              <div class="field">
+                <label for="set-wa">WhatsApp dispatch number (digits)</label>
+                <input id="set-wa" class="input mono" type="text" inputmode="numeric" placeholder="919826000000">
+              </div>
+              <div class="field">
+                <label for="set-call">Call desk display number</label>
+                <input id="set-call" class="input mono" type="text" placeholder="+91 98260 00000">
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="set-hours-en">Dispatch desk hours (EN)</label>
+                <input id="set-hours-en" class="input" type="text">
+              </div>
+              <div class="field">
+                <label for="set-hours-hi">Dispatch desk hours (हिंदी)</label>
+                <input id="set-hours-hi" class="input" type="text">
+              </div>
+            </div>
+            <div class="field">
+              <label for="set-addr-en">Wholesale dispatch address (EN)</label>
+              <textarea id="set-addr-en" class="textarea"></textarea>
+            </div>
+            <div class="field">
+              <label for="set-addr-hi">Wholesale dispatch address (हिंदी)</label>
+              <textarea id="set-addr-hi" class="textarea"></textarea>
+            </div>
+          </div>
+
+          <div class="settings-card">
+            <h2>Seasonal announcement banner</h2>
+            <p class="desc">Displays a slim Kali Mitti strip above the public header for kharif/rabi dispatch windows or stock updates.</p>
+            <label class="check-row">
+              <input type="checkbox" id="set-banner-on">
+              <span>Show announcement banner on public site</span>
+            </label>
+            <div class="field">
+              <label for="set-banner-en">Banner copy (EN)</label>
+              <input id="set-banner-en" class="input" type="text" placeholder="Kharif soybean dispatch open across MP districts">
+            </div>
+            <div class="field">
+              <label for="set-banner-hi">Banner copy (हिंदी)</label>
+              <input id="set-banner-hi" class="input" type="text" placeholder="खरीफ सोयाबीन थोक डिस्पैच अब मध्य प्रदेश में चालू है">
+            </div>
+            <div class="field">
+              <span class="field-label">Live preview (public top strip)</span>
+              <div class="banner-preview">
+                <span class="banner-dot" aria-hidden="true"></span>
+                <span id="settings-banner-preview-text">Kharif soybean dispatch open across MP districts</span>
+              </div>
+            </div>
+            <div style="margin-top:auto; display:flex; justify-content:flex-end; gap:8px; padding-top:8px;">
+              <button type="submit" class="btn btn-leaf" id="btn-save-settings">Save settings</button>
+            </div>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Shared Drawer Backdrop -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+
+  <!-- Drawer 1: Product Editor -->
+  <aside class="drawer" id="product-drawer" aria-hidden="true" aria-labelledby="pd-title">
+    <div class="drawer-head">
+      <div>
+        <h2 class="drawer-title" id="pd-title">Edit formulation</h2>
+        <p class="drawer-sub" id="pd-sub">Bilingual EN / हिंदी · Syncs to public site</p>
+      </div>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close drawer">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form id="product-form" class="drawer-body">
+      <div class="form-grid cols-2">
+        <div class="field">
+          <label for="pf-name-en">Formulation name (EN)</label>
+          <input id="pf-name-en" class="input" required>
+        </div>
+        <div class="field">
+          <label for="pf-name-hi">Formulation name (हिंदी)</label>
+          <input id="pf-name-hi" class="input" required>
+        </div>
+      </div>
+      <div class="form-grid cols-2">
+        <div class="field">
+          <label for="pf-active-en">Active / composition (EN)</label>
+          <input id="pf-active-en" class="input" required>
+        </div>
+        <div class="field">
+          <label for="pf-active-hi">Active / composition (हिंदी)</label>
+          <input id="pf-active-hi" class="input" required>
+        </div>
+      </div>
+      <div class="form-grid cols-2">
+        <div class="field">
+          <label for="pf-cat">Product line</label>
+          <select id="pf-cat" class="select">
+            <option value="bio-fert">Bio-Fertilizers</option>
+            <option value="bio-pest">Bio-Pesticides</option>
+            <option value="pest">Pesticides</option>
+            <option value="pgr">PGR</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="pf-stock">Stock status</label>
+          <select id="pf-stock" class="select">
+            <option value="in">In stock</option>
+            <option value="seasonal">Seasonal</option>
+            <option value="out">Out of stock</option>
+            <option value="archived">Archived (hidden on public)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid cols-2">
+        <div class="field">
+          <label for="pf-spec">Compliance spec (FCO / CIBRC / ISO)</label>
+          <input id="pf-spec" class="input mono" placeholder="FCO 1985 · 1×10⁹ CFU/ml" required>
+        </div>
+        <div class="field">
+          <label for="pf-pdf">Technical spec PDF (prototype ref)</label>
+          <input id="pf-pdf" class="input" type="file" accept=".pdf" style="padding-top:6px;">
+          <span id="pf-pdf-name" style="font-size:11.5px; color:var(--muted);">No PDF attached</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label">MP crops &amp; dosage per acre</span>
+        <div class="crop-dosage-grid" id="pf-crops-wrap"></div>
+      </div>
+
+      <div class="field">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <span class="field-label">Pack variants (MRP ₹ &amp; Case MOQ)</span>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-add-variant">+ Add pack</button>
+        </div>
+        <div id="pf-variants-wrap" style="display:flex; flex-direction:column; gap:8px; margin-top:4px;"></div>
+      </div>
+    </form>
+    <div class="drawer-foot">
+      <button type="button" class="btn btn-danger btn-sm" id="btn-archive-product">Archive SKU</button>
+      <div style="display:flex; gap:8px; margin-left:auto;">
+        <button type="button" class="btn btn-outline" data-close-drawer>Cancel</button>
+        <button type="submit" form="product-form" class="btn btn-leaf" id="btn-save-product">Save formulation</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Drawer 2: Quote Detail -->
+  <aside class="drawer" id="quote-drawer" aria-hidden="true" aria-labelledby="qd-title">
+    <div class="drawer-head">
+      <div>
+        <h2 class="drawer-title mono" id="qd-title">RAP-Q-0000</h2>
+        <p class="drawer-sub" id="qd-sub">Bulk quote inquiry</p>
+      </div>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close drawer">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="quote-drawer-body"></div>
+    <div class="drawer-foot">
+      <a class="btn btn-wa" id="qd-wa-link" href="#" target="_blank" rel="noopener noreferrer">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>Reply on WhatsApp</span>
+      </a>
+      <button type="button" class="btn btn-leaf" id="btn-save-quote-notes">Save notes &amp; status</button>
+    </div>
+  </aside>
+
+  <!-- Drawer 3: Dealer Review -->
+  <aside class="drawer" id="dealer-drawer" aria-hidden="true" aria-labelledby="dd-title">
+    <div class="drawer-head">
+      <div>
+        <h2 class="drawer-title mono" id="dd-title">RAP-D-0000</h2>
+        <p class="drawer-sub" id="dd-sub">Dealer application</p>
+      </div>
+      <button type="button" class="drawer-close" data-close-drawer aria-label="Close drawer">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="dealer-drawer-body"></div>
+    <div class="drawer-foot">
+      <a class="btn btn-wa" id="dd-wa-link" href="#" target="_blank" rel="noopener noreferrer">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>Message on WhatsApp</span>
+      </a>
+      <button type="button" class="btn btn-leaf" id="btn-save-dealer-notes">Save review</button>
+    </div>
+  </aside>
+
+  <!-- Prototype Sign-In / Lock Screen Overlay -->
+  <div class="login-overlay" id="login-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="login-heading">
+    <form class="login-card" id="login-form">
+      <div class="login-brand">
+        <svg class="sb-mark" style="width:26px;height:26px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 18h16"/>
+          <path d="M6 14h12"/>
+          <path d="M12 18V8"/>
+          <path d="M12 10c-2.5 0-4-1.8-4-4 2.5 0 4 1.8 4 4Z"/>
+          <path d="M12 12c2.5 0 4-1.8 4-4-2.5 0-4 1.8-4 4Z"/>
+        </svg>
+        <span class="serif" style="font-size:19px;">RealAgriProducts</span>
+      </div>
+      <h2 class="login-title" id="login-heading">Operations sign in</h2>
+      <p class="login-sub">Internal ADMIN / STAFF portal preview (zero dealer login)</p>
+      <div class="field">
+        <label for="login-id">Staff ID</label>
+        <input id="login-id" class="login-input mono" type="text" value="admin.indore" autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="login-pass">Password</label>
+        <input id="login-pass" class="login-input" type="password" value="prototype-demo" autocomplete="current-password">
+      </div>
+      <div class="field">
+        <label for="login-role">Session role</label>
+        <select id="login-role" class="login-input mono">
+          <option value="ADMIN">ADMIN (full access)</option>
+          <option value="STAFF">STAFF (quotes &amp; dealers)</option>
+        </select>
+      </div>
+      <p class="login-note">Prototype preview only. Production backend uses Spring Boot JWT + Argon2 HTTP-only cookies.</p>
+      <button type="submit" class="btn btn-gold">Sign in to operations console</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const KEYS = {
+    products: "rap_admin_products",
+    quotesPublic: "rap_quote_logs",
+    quotesSeeds: "rap_admin_quote_seeds",
+    dealersPublic: "rap_dealer_logs",
+    dealersSeeds: "rap_admin_dealer_seeds",
+    settings: "rap_admin_settings",
+    role: "rap_admin_role",
+  };
+
+  const CATEGORIES = [
+    { key: "bio-fert", label: "Bio-Fertilizers", cap: "#2F6327" },
+    { key: "bio-pest", label: "Bio-Pesticides", cap: "#2F6327" },
+    { key: "pest", label: "Pesticides", cap: "#1E2225" },
+    { key: "pgr", label: "PGR", cap: "#9E6E1E" },
+  ];
+  const CROPS = [
+    { key: "soybean", label: "Soybean" },
+    { key: "wheat", label: "Wheat" },
+    { key: "chana", label: "Chana" },
+    { key: "cotton", label: "Cotton" },
+  ];
+  const DISTRICTS = [
+    "Indore", "Ujjain", "Bhopal", "Dewas", "Sehore", "Vidisha", "Sagar",
+    "Jabalpur", "Ratlam", "Dhar", "Khargone", "Khandwa", "Chhindwara",
+    "Narmadapuram", "Gwalior", "Rewa", "Satna", "Neemuch", "Mandsaur", "Other MP District",
+  ];
+
+  const DEFAULT_PRODUCTS = [
+    {
+      id: "rhizoplus", category: "bio-fert", stock: "in",
+      nameEn: "RhizoPlus Liquid Bio-Consortium", nameHi: "राइज़ोप्लस लिक्विड बायो-कंसोर्टियम",
+      activeEn: "Azotobacter + PSB + KMB liquid blend", activeHi: "एज़ोटोबैक्टर + PSB + KMB तरल मिश्रण",
+      spec: "FCO 1985 · 1×10⁹ CFU/ml", crops: ["soybean", "chana", "wheat"],
+      dosages: [
+        { crop: "soybean", en: "250 ml / acre", hi: "250 मि.ली. / एकड़" },
+        { crop: "chana", en: "250 ml / acre", hi: "250 मि.ली. / एकड़" },
+        { crop: "wheat", en: "350 ml / acre", hi: "350 मि.ली. / एकड़" },
+      ],
+      variants: [
+        { id: "500ml", label: "500 ml", short: "500ml", mrp: 340, moq: 20, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" },
+        { id: "1l", label: "1 L", short: "1L", mrp: 640, moq: 12, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" },
+        { id: "5l", label: "5 L Can", short: "5L", mrp: 2950, moq: 4, packType: "can", unitEn: "cans / case", unitHi: "कैन / केस" },
+      ],
+    },
+    {
+      id: "ksolub", category: "bio-fert", stock: "in",
+      nameEn: "K-Solub Potash Bio-Granules", nameHi: "के-सोल्यूब पोटाश बायो-ग्रेन्यूल्स",
+      activeEn: "Potash mobilizing bacteria + zinc carrier", activeHi: "पोटाश घुलनशील जीवाणु + जिंक वाहक",
+      spec: "FCO 1985 · Granular grade", crops: ["wheat", "cotton", "soybean"],
+      dosages: [
+        { crop: "wheat", en: "4 kg / acre", hi: "4 कि.ग्रा. / एकड़" },
+        { crop: "cotton", en: "5 kg / acre", hi: "5 कि.ग्रा. / एकड़" },
+        { crop: "soybean", en: "4 kg / acre", hi: "4 कि.ग्रा. / एकड़" },
+      ],
+      variants: [
+        { id: "4kg", label: "4 kg Bucket", short: "4kg", mrp: 580, moq: 6, packType: "bucket", unitEn: "buckets / lot", unitHi: "बाल्टी / लॉट" },
+        { id: "25kg", label: "25 kg Bag", short: "25kg", mrp: 3100, moq: 4, packType: "bag", unitEn: "bags / 100 kg", unitHi: "बोरी / 100 कि.ग्रा." },
+      ],
+    },
+    {
+      id: "azadineem", category: "bio-pest", stock: "in",
+      nameEn: "AzadiNeem 1500 PPM Botanical EC", nameHi: "आज़ादीनीम 1500 PPM बॉटनिकल EC",
+      activeEn: "Azadirachtin 0.15% EC neem kernel extract", activeHi: "एज़ाडायरेक्टिन 0.15% EC नीम अर्क",
+      spec: "CIBRC Reg. · 0.15% w/w EC", crops: ["cotton", "soybean", "chana"],
+      dosages: [
+        { crop: "cotton", en: "400 ml / acre", hi: "400 मि.ली. / एकड़" },
+        { crop: "soybean", en: "300 ml / acre", hi: "300 मि.ली. / एकड़" },
+        { crop: "chana", en: "250 ml / acre", hi: "250 मि.ली. / एकड़" },
+      ],
+      variants: [
+        { id: "500ml", label: "500 ml", short: "500ml", mrp: 410, moq: 20, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" },
+        { id: "1l", label: "1 L", short: "1L", mrp: 780, moq: 12, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" },
+        { id: "5l", label: "5 L Drum", short: "5L", mrp: 3650, moq: 4, packType: "can", unitEn: "drums / case", unitHi: "ड्रम / केस" },
+      ],
+    },
+    {
+      id: "trichoshield", category: "bio-pest", stock: "seasonal",
+      nameEn: "TrichoShield WP (Trichoderma 1.5%)", nameHi: "ट्राइकोशील्ड WP (ट्राइकोडर्मा 1.5%)",
+      activeEn: "Trichoderma viride 1.5% WP soil protectant", activeHi: "ट्राइकोडर्मा विरिडी 1.5% WP मृदा रक्षक",
+      spec: "CIBRC 9(3B) · Wilt management", crops: ["chana", "soybean", "cotton"],
+      dosages: [
+        { crop: "chana", en: "500 g / acre", hi: "500 ग्रा. / एकड़" },
+        { crop: "soybean", en: "500 g / acre", hi: "500 ग्रा. / एकड़" },
+        { crop: "cotton", en: "1 kg / acre", hi: "1 कि.ग्रा. / एकड़" },
+      ],
+      variants: [
+        { id: "1kg", label: "1 kg Pouch", short: "1kg", mrp: 260, moq: 20, packType: "pouch", unitEn: "pouches / carton", unitHi: "पाउच / कार्टन" },
+        { id: "5kg", label: "5 kg Pack", short: "5kg", mrp: 1180, moq: 6, packType: "pouch", unitEn: "packs / carton", unitHi: "पैक / कार्टन" },
+      ],
+    },
+    {
+      id: "lambdaforce", category: "pest", stock: "in",
+      nameEn: "LambdaForce 4.9% CS Insecticide", nameHi: "लैम्बडाफोर्स 4.9% CS कीटनाशक",
+      activeEn: "Lambda-Cyhalothrin 4.9% capsule suspension", activeHi: "लैम्बडा-सायहैलोथ्रिन 4.9% CS",
+      spec: "CIBRC Reg. · 4.9% CS", crops: ["cotton", "soybean", "chana"],
+      dosages: [
+        { crop: "cotton", en: "200 ml / acre", hi: "200 मि.ली. / एकड़" },
+        { crop: "soybean", en: "150 ml / acre", hi: "150 मि.ली. / एकड़" },
+        { crop: "chana", en: "200 ml / acre", hi: "200 मि.ली. / एकड़" },
+      ],
+      variants: [
+        { id: "250ml", label: "250 ml", short: "250ml", mrp: 295, moq: 40, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" },
+        { id: "500ml", label: "500 ml", short: "500ml", mrp: 560, moq: 20, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" },
+        { id: "1l", label: "1 L", short: "1L", mrp: 1080, moq: 12, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" },
+      ],
+    },
+    {
+      id: "propicomax", category: "pest", stock: "in",
+      nameEn: "PropicoMax 25% EC Fungicide", nameHi: "प्रोपिकोमैक्स 25% EC फफूंदनाशक",
+      activeEn: "Propiconazole 25% EC systemic fungicide", activeHi: "प्रोपिकोनाज़ोल 25% EC फफूंदनाशक",
+      spec: "CIBRC Reg. · 25% EC", crops: ["wheat", "soybean"],
+      dosages: [
+        { crop: "wheat", en: "200 ml / acre", hi: "200 मि.ली. / एकड़" },
+        { crop: "soybean", en: "200 ml / acre", hi: "200 मि.ली. / एकड़" },
+      ],
+      variants: [
+        { id: "500ml", label: "500 ml", short: "500ml", mrp: 690, moq: 20, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" },
+        { id: "1l", label: "1 L", short: "1L", mrp: 1320, moq: 12, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" },
+      ],
+    },
+    {
+      id: "aminoyield", category: "pgr", stock: "in",
+      nameEn: "AminoYield Seaweed + Humic 12%", nameHi: "अमीनोयील्ड सीवीड + ह्यूमिक 12%",
+      activeEn: "Ascophyllum extract + potassium humate", activeHi: "एस्कोफाइलम अर्क + पोटैशियम ह्यूमेट",
+      spec: "FCO Bio-Stimulant · 12% liquid", crops: ["soybean", "wheat", "chana", "cotton"],
+      dosages: [
+        { crop: "soybean", en: "250 ml / acre", hi: "250 मि.ली. / एकड़" },
+        { crop: "wheat", en: "350 ml / acre", hi: "350 मि.ली. / एकड़" },
+        { crop: "chana", en: "250 ml / acre", hi: "250 मि.ली. / एकड़" },
+        { crop: "cotton", en: "300 ml / acre", hi: "300 मि.ली. / एकड़" },
+      ],
+      variants: [
+        { id: "500ml", label: "500 ml", short: "500ml", mrp: 480, moq: 20, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" },
+        { id: "1l", label: "1 L", short: "1L", mrp: 910, moq: 12, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" },
+        { id: "5l", label: "5 L Can", short: "5L", mrp: 4250, moq: 4, packType: "can", unitEn: "cans / case", unitHi: "कैन / केस" },
+      ],
+    },
+    {
+      id: "gibbagro", category: "pgr", stock: "seasonal",
+      nameEn: "GibbaGro 0.001% L Promoter", nameHi: "गिब्बाग्रो 0.001% L ग्रोथ प्रमोटर",
+      activeEn: "Gibberellic acid 0.001% L foliar tonic", activeHi: "जिबरेलिक एसिड 0.001% L टॉनिक",
+      spec: "CIBRC Reg. · 0.001% L", crops: ["cotton", "wheat", "chana"],
+      dosages: [
+        { crop: "cotton", en: "250 ml / acre", hi: "250 मि.ली. / एकड़" },
+        { crop: "wheat", en: "250 ml / acre", hi: "250 मि.ली. / एकड़" },
+        { crop: "chana", en: "200 ml / acre", hi: "200 मि.ली. / एकड़" },
+      ],
+      variants: [
+        { id: "500ml", label: "500 ml", short: "500ml", mrp: 360, moq: 20, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" },
+        { id: "1l", label: "1 L", short: "1L", mrp: 680, moq: 12, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" },
+      ],
+    },
+  ];
+
+  const DEFAULT_QUOTE_SEEDS = [
+    {
+      refId: "RAP-Q-8412", firm: "Mahakal Krishi Seva Kendra", name: "Rakesh Choudhary", phone: "9826144210",
+      district: "Ujjain", tehsil: "Nagda", status: "NEW", source: "sample", createdAt: "2026-12-27T08:20:00Z",
+      totalCases: 7, totalMrp: 49200,
+      items: [
+        { productId: "rhizoplus", nameEn: "RhizoPlus Liquid Bio-Consortium", variantLabel: "1 L", cases: 4, units: 48, mrpSub: 30720 },
+        { productId: "aminoyield", nameEn: "AminoYield Seaweed + Humic 12%", variantLabel: "500 ml", cases: 3, units: 60, mrpSub: 18480 },
+      ],
+      notes: "Urgent transport quote to Nagda mandi road.",
+      internalNotes: "",
+      message: "RealAgriProducts Bulk Quote Draft\nRef: RAP-Q-8412\nFirm: Mahakal Krishi Seva Kendra\nLocation: Nagda, Ujjain, MP\nTotal cases: 7\nIndicative MRP total: ₹49,200",
+    },
+    {
+      refId: "RAP-Q-8305", firm: "Patidar Agro Traders", name: "Sanjay Patidar", phone: "9425088712",
+      district: "Indore", tehsil: "Sanwer", status: "QUOTED_WA", source: "sample", createdAt: "2026-12-26T10:45:00Z",
+      totalCases: 10, totalMrp: 77400,
+      items: [
+        { productId: "lambdaforce", nameEn: "LambdaForce 4.9% CS Insecticide", variantLabel: "1 L", cases: 5, units: 60, mrpSub: 64800 },
+        { productId: "trichoshield", nameEn: "TrichoShield WP (Trichoderma 1.5%)", variantLabel: "1 kg Pouch", cases: 5, units: 100, mrpSub: 12600 },
+      ],
+      notes: "Please confirm cash discount on full lot.",
+      internalNotes: "Shared net rate sheet on WhatsApp. Awaiting transport slot confirmation.",
+      message: "RealAgriProducts Bulk Quote Draft\nRef: RAP-Q-8305\nFirm: Patidar Agro Traders\nLocation: Sanwer, Indore, MP\nTotal cases: 10",
+    },
+    {
+      refId: "RAP-Q-8190", firm: "Sehore Kisan Inputs", name: "Dinesh Verma", phone: "9893011294",
+      district: "Sehore", tehsil: "Ashta", status: "CONVERTED", source: "sample", createdAt: "2026-12-24T06:15:00Z",
+      totalCases: 6, totalMrp: 35400,
+      items: [
+        { productId: "ksolub", nameEn: "K-Solub Potash Bio-Granules", variantLabel: "4 kg Bucket", cases: 6, units: 36, mrpSub: 35400 },
+      ],
+      notes: "Repeat monthly indent.",
+      internalNotes: "Confirmed by phone. Dispatched via local transporter.",
+      message: "RealAgriProducts Bulk Quote Draft\nRef: RAP-Q-8190\nFirm: Sehore Kisan Inputs\nLocation: Ashta, Sehore, MP",
+    },
+    {
+      refId: "RAP-Q-8104", firm: "Malwa Beej Bhandar", name: "Harish Parmar", phone: "9752033491",
+      district: "Dewas", tehsil: "Sonkatch", status: "CLOSED", source: "sample", createdAt: "2026-12-20T12:00:00Z",
+      totalCases: 4, totalMrp: 29200,
+      items: [
+        { productId: "azadineem", nameEn: "AzadiNeem 1500 PPM Botanical EC", variantLabel: "1 L", cases: 4, units: 48, mrpSub: 29200 },
+      ],
+      notes: "Enquiry for next season rate estimate.",
+      internalNotes: "Closed after sharing indicative list.",
+      message: "RealAgriProducts Bulk Quote Draft\nRef: RAP-Q-8104\nFirm: Malwa Beej Bhandar\nLocation: Sonkatch, Dewas, MP",
+    },
+  ];
+
+  const DEFAULT_DEALER_SEEDS = [
+    {
+      refId: "RAP-D-4421", firm: "Ratlam Agro Distributors", owner: "Vikram Rathore", phone: "9827055612",
+      typeLabel: "Wholesale distributor", district: "Ratlam", tehsil: "Jaora",
+      pickedLines: ["Bio-Fertilizers", "Bio-Pesticides", "PGR"], license: "23AAHCR4821K1Z5",
+      status: "NEW", source: "sample", createdAt: "2026-12-27T07:10:00Z", internalNotes: "",
+      message: "RealAgriProducts Dealer Application\nRef: RAP-D-4421\nFirm: Ratlam Agro Distributors\nLocation: Jaora, Ratlam, MP",
+    },
+    {
+      refId: "RAP-D-4398", firm: "Nimar Kisan Kendra", owner: "Pradeep Joshi", phone: "9424077823",
+      typeLabel: "Retail agro-kendra", district: "Khargone", tehsil: "Barwaha",
+      pickedLines: ["Pesticides", "Bio-Pesticides"], license: "MP/KGN/PEST/2024/118",
+      status: "CONTACTED", source: "sample", createdAt: "2026-12-25T09:30:00Z",
+      internalNotes: "Called proprietor. Requested pesticide license copy on WhatsApp.",
+      message: "RealAgriProducts Dealer Application\nRef: RAP-D-4398\nFirm: Nimar Kisan Kendra\nLocation: Barwaha, Khargone, MP",
+    },
+    {
+      refId: "RAP-D-4312", firm: "Vidisha FPO Inputs Co-op", owner: "Arvind Tiwari", phone: "9926099145",
+      typeLabel: "FPO / Cooperative", district: "Vidisha", tehsil: "Basoda",
+      pickedLines: ["Bio-Fertilizers", "PGR"], license: "FPO-MP-VDS-049",
+      status: "APPROVED", source: "sample", createdAt: "2026-12-21T11:20:00Z",
+      internalNotes: "GSTIN verified. Ready for Phase 2 dealer portal account.",
+      message: "RealAgriProducts Dealer Application\nRef: RAP-D-4312\nFirm: Vidisha FPO Inputs Co-op\nLocation: Basoda, Vidisha, MP",
+    },
+  ];
+
+  const DEFAULT_SETTINGS = {
+    whatsappNumber: "919826000000",
+    callNumber: "+91 98260 00000",
+    hoursEn: "Monday to Saturday, 9:30 AM to 6:30 PM IST",
+    hoursHi: "सोमवार से शनिवार, सुबह 9:30 से शाम 6:30 IST",
+    addressEn: "Sanwer Road Industrial Area, Indore, Madhya Pradesh",
+    addressHi: "सांवेर रोड औद्योगिक क्षेत्र, इंदौर, मध्य प्रदेश",
+    bannerEnabled: false,
+    bannerEn: "Rabi wheat and chana bulk dispatch active across Madhya Pradesh",
+    bannerHi: "मध्य प्रदेश में रबी गेहूँ और चना थोक डिस्पैच चालू है",
+  };
+
+  /* ---------------- Storage Helpers ---------------- */
+  const deepClone = (x) => JSON.parse(JSON.stringify(x));
+  const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  const formatINR = (n) => "₹" + Number(n || 0).toLocaleString("en-IN");
+  const formatDate = (iso) => {
+    try {
+      return new Date(iso).toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+    } catch { return "—"; }
+  };
+
+  function readJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return deepClone(fallback);
+      const parsed = JSON.parse(raw);
+      return parsed == null ? deepClone(fallback) : parsed;
+    } catch { return deepClone(fallback); }
+  }
+  function writeJson(key, val) {
+    try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+  }
+
+  /* ---------------- State ---------------- */
+  const state = {
+    view: "catalog",
+    role: (localStorage.getItem(KEYS.role) === "STAFF" ? "STAFF" : "ADMIN"),
+    search: "",
+    catFilter: "all",
+    stockFilter: "all",
+    quoteStatus: "all",
+    dealerStatus: "all",
+    dealerDistrict: "all",
+    products: [],
+    quoteSeeds: [],
+    dealerSeeds: [],
+    settings: deepClone(DEFAULT_SETTINGS),
+    activeProductId: null,
+    activeVariantRows: [],
+    activePdfName: "",
+    activeQuoteRef: null,
+    activeDealerRef: null,
+  };
+
+  function loadAll() {
+    const prods = readJson(KEYS.products, null);
+    state.products = Array.isArray(prods) && prods.length ? prods : deepClone(DEFAULT_PRODUCTS);
+
+    const qSeeds = readJson(KEYS.quotesSeeds, null);
+    if (Array.isArray(qSeeds) && qSeeds.length) state.quoteSeeds = qSeeds;
+    else { state.quoteSeeds = deepClone(DEFAULT_QUOTE_SEEDS); writeJson(KEYS.quotesSeeds, state.quoteSeeds); }
+
+    const dSeeds = readJson(KEYS.dealersSeeds, null);
+    if (Array.isArray(dSeeds) && dSeeds.length) state.dealerSeeds = dSeeds;
+    else { state.dealerSeeds = deepClone(DEFAULT_DEALER_SEEDS); writeJson(KEYS.dealersSeeds, state.dealerSeeds); }
+
+    state.settings = Object.assign(deepClone(DEFAULT_SETTINGS), readJson(KEYS.settings, {}));
+  }
+
+  function allQuotes() {
+    const pub = readJson(KEYS.quotesPublic, []);
+    const pubNorm = (Array.isArray(pub) ? pub : []).map((q) => Object.assign({ status: "NEW", source: "public", internalNotes: "" }, q));
+    const seen = new Set(pubNorm.map((q) => q.refId));
+    const seeds = state.quoteSeeds.filter((q) => !seen.has(q.refId));
+    return [...pubNorm, ...seeds].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+  }
+
+  function allDealers() {
+    const pub = readJson(KEYS.dealersPublic, []);
+    const pubNorm = (Array.isArray(pub) ? pub : []).map((d) => Object.assign({ status: "NEW", source: "public", internalNotes: "" }, d));
+    const seen = new Set(pubNorm.map((d) => d.refId));
+    const seeds = state.dealerSeeds.filter((d) => !seen.has(d.refId));
+    return [...pubNorm, ...seeds].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+  }
+
+  function persistQuoteUpdate(refId, patch) {
+    const pub = readJson(KEYS.quotesPublic, []);
+    const pi = Array.isArray(pub) ? pub.findIndex((x) => x.refId === refId) : -1;
+    if (pi >= 0) {
+      pub[pi] = Object.assign({}, pub[pi], patch);
+      writeJson(KEYS.quotesPublic, pub);
+      return;
+    }
+    const si = state.quoteSeeds.findIndex((x) => x.refId === refId);
+    if (si >= 0) {
+      state.quoteSeeds[si] = Object.assign({}, state.quoteSeeds[si], patch);
+      writeJson(KEYS.quotesSeeds, state.quoteSeeds);
+    }
+  }
+
+  function persistDealerUpdate(refId, patch) {
+    const pub = readJson(KEYS.dealersPublic, []);
+    const pi = Array.isArray(pub) ? pub.findIndex((x) => x.refId === refId) : -1;
+    if (pi >= 0) {
+      pub[pi] = Object.assign({}, pub[pi], patch);
+      writeJson(KEYS.dealersPublic, pub);
+      return;
+    }
+    const si = state.dealerSeeds.findIndex((x) => x.refId === refId);
+    if (si >= 0) {
+      state.dealerSeeds[si] = Object.assign({}, state.dealerSeeds[si], patch);
+      writeJson(KEYS.dealersSeeds, state.dealerSeeds);
+    }
+  }
+
+  /* ---------------- Pack Geometry Mini SVG ---------------- */
+  function packMiniSvg(packType, capColor) {
+    const leaf = `<path d="M32 45c-4 1-6 4-6 8 4-1 6-4 6-8Z" fill="#2F6327"/>`;
+    if (packType === "can") {
+      return `<svg viewBox="0 0 64 78" width="32" height="39" aria-hidden="true"><rect x="20" y="7" width="12" height="7" rx="2" fill="${capColor}"/><path d="M12 20c0-3.3 2.7-6 6-6h26c4.4 0 8 3.6 8 8v44c0 3.3-2.7 6-6 6H18c-3.3 0-6-2.7-6-6V20Z" fill="#FCFBF8" stroke="#565E61" stroke-width="1.8"/><rect x="38" y="21" width="7" height="16" rx="3.5" fill="#F4EFE6" stroke="#565E61" stroke-width="1.4"/>${leaf}</svg>`;
+    }
+    if (packType === "bucket") {
+      return `<svg viewBox="0 0 64 78" width="32" height="39" aria-hidden="true"><path d="M12 27h40l-4 40c-.3 2.8-2.6 5-5.4 5H21.4c-2.8 0-5.1-2.2-5.4-5L12 27Z" fill="#FCFBF8" stroke="#565E61" stroke-width="1.8"/><rect x="10" y="22" width="44" height="6" rx="2.5" fill="${capColor}"/>${leaf}</svg>`;
+    }
+    if (packType === "pouch") {
+      return `<svg viewBox="0 0 64 78" width="32" height="39" aria-hidden="true"><path d="M13 13h38v54c0 2.8-2.2 5-5 5H18c-2.8 0-5-2.2-5-5V13Z" fill="#FCFBF8" stroke="#565E61" stroke-width="1.8"/><rect x="13" y="13" width="38" height="7" fill="${capColor}"/>${leaf}</svg>`;
+    }
+    if (packType === "bag") {
+      return `<svg viewBox="0 0 64 78" width="32" height="39" aria-hidden="true"><path d="M13 16c0-2 2-3.5 4.5-3.5h29c2.5 0 4.5 1.5 4.5 3.5l2 51c.1 2.8-2.2 5-5 5H16c-2.8 0-5.1-2.2-5-5l2-51Z" fill="#FCFBF8" stroke="#565E61" stroke-width="1.8"/><rect x="14" y="14" width="36" height="5" rx="1.5" fill="${capColor}"/>${leaf}</svg>`;
+    }
+    return `<svg viewBox="0 0 64 78" width="32" height="39" aria-hidden="true"><rect x="24" y="7" width="16" height="9" rx="2" fill="${capColor}"/><path d="M24 16h16v5l9 8v38c0 2.8-2.2 5-5 5H20c-2.8 0-5-2.2-5-5V29l9-8v-5Z" fill="#FCFBF8" stroke="#565E61" stroke-width="1.8"/>${leaf}</svg>`;
+  }
+
+  const STOCK_META = {
+    in: { label: "In stock", cls: "st-in" },
+    seasonal: { label: "Seasonal", cls: "st-seasonal" },
+    out: { label: "Out of stock", cls: "st-out" },
+    archived: { label: "Archived", cls: "st-archived" },
+  };
+  const Q_STATUS = {
+    NEW: { label: "New", cls: "st-new" },
+    QUOTED_WA: { label: "Quoted on WA", cls: "st-wa" },
+    CONVERTED: { label: "Converted", cls: "st-converted" },
+    CLOSED: { label: "Closed", cls: "st-closed" },
+  };
+  const D_STATUS = {
+    NEW: { label: "New", cls: "st-new" },
+    CONTACTED: { label: "Contacted", cls: "st-contacted" },
+    APPROVED: { label: "Approved", cls: "st-approved" },
+    DECLINED: { label: "Declined", cls: "st-declined" },
+  };
+
+  function catLabel(key) { return (CATEGORIES.find((c) => c.key === key) || {}).label || key; }
+  function catCap(key) { return (CATEGORIES.find((c) => c.key === key) || {}).cap || "#1E2225"; }
+
+  /* ---------------- Toast ---------------- */
+  let toastTimer = 0;
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("is-show"), 2600);
+  }
+
+  /* ---------------- CSV Export ---------------- */
+  function csvCell(v) {
+    const s = String(v ?? "");
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+  function downloadCsv(filename, headers, rows) {
+    const lines = [headers.map(csvCell).join(","), ...rows.map((r) => r.map(csvCell).join(","))];
+    const blob = new Blob([lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 100);
+    toast(`Exported ${filename}`);
+  }
+
+  /* ---------------- Render Summary & Shell ---------------- */
+  function renderChrome() {
+    const isAdmin = state.role === "ADMIN";
+    const quotes = allQuotes();
+    const dealers = allDealers();
+    const liveSkus = state.products.filter((p) => p.stock !== "archived");
+    const inCount = state.products.filter((p) => p.stock === "in").length;
+    const seasCount = state.products.filter((p) => p.stock === "seasonal").length;
+    const newQuotes = quotes.filter((q) => q.status === "NEW");
+    const pendCases = quotes.filter((q) => q.status === "NEW" || q.status === "QUOTED_WA").reduce((s, q) => s + Number(q.totalCases || 0), 0);
+    const newDealers = dealers.filter((d) => d.status === "NEW").length;
+    const contactedDealers = dealers.filter((d) => d.status === "CONTACTED").length;
+
+    document.getElementById("nav-count-catalog").textContent = String(liveSkus.length);
+    document.getElementById("nav-count-quotes").textContent = String(newQuotes.length);
+    document.getElementById("nav-count-dealers").textContent = String(newDealers);
+
+    document.getElementById("kpi-skus").textContent = String(liveSkus.length);
+    document.getElementById("kpi-skus-sub").textContent = `${inCount} in stock · ${seasCount} seasonal`;
+    document.getElementById("kpi-quotes").textContent = String(newQuotes.length);
+    document.getElementById("kpi-quotes-sub").textContent = `${pendCases} cases · ${quotes.length} total`;
+    document.getElementById("kpi-dealers").textContent = String(newDealers);
+    document.getElementById("kpi-dealers-sub").textContent = `${contactedDealers} contacted · ${dealers.length} total`;
+    document.getElementById("kpi-wa").textContent = state.settings.callNumber || "+91 98260 00000";
+    document.getElementById("kpi-banner-sub").textContent = `Banner: ${state.settings.bannerEnabled ? "Active" : "Off"}`;
+
+    const rolePill = document.getElementById("topbar-role-pill");
+    rolePill.textContent = state.role;
+    rolePill.classList.toggle("is-admin", isAdmin);
+    document.getElementById("staff-notice").hidden = isAdmin;
+
+    document.querySelectorAll("[data-role]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.role === state.role));
+    });
+    document.querySelectorAll(".sb-link[data-nav]").forEach((btn) => {
+      btn.classList.toggle("is-active", btn.dataset.nav === state.view);
+    });
+
+    const titles = { catalog: "Product catalog", quotes: "Bulk quotes", dealers: "Dealer applications", settings: "Business settings" };
+    const placeholders = { catalog: "Search SKUs", quotes: "Search quotes", dealers: "Search dealers", settings: "Search" };
+    document.getElementById("topbar-title").textContent = titles[state.view];
+    document.getElementById("admin-search").placeholder = placeholders[state.view] || "Search";
+    document.getElementById("search-wrap").hidden = state.view === "settings";
+
+    const actBtn = document.getElementById("btn-topbar-action");
+    if (state.view === "catalog") {
+      actBtn.textContent = "+ Add formulation";
+      actBtn.className = "btn btn-leaf";
+      actBtn.disabled = !isAdmin;
+    } else if (state.view === "quotes" || state.view === "dealers") {
+      actBtn.textContent = "Export CSV";
+      actBtn.className = "btn btn-primary";
+      actBtn.disabled = false;
+    } else {
+      actBtn.textContent = "Save settings";
+      actBtn.className = "btn btn-leaf";
+      actBtn.disabled = !isAdmin;
+    }
+
+    ["catalog", "quotes", "dealers", "settings"].forEach((v) => {
+      document.getElementById(`view-${v}`).hidden = state.view !== v;
+    });
+  }
+
+  /* ---------------- View 1: Product Catalog ---------------- */
+  function renderCatalog() {
+    const isAdmin = state.role === "ADMIN";
+    const pillsWrap = document.getElementById("cat-filter-pills");
+    pillsWrap.innerHTML = [{ key: "all", label: "All" }, ...CATEGORIES].map((c) => {
+      const cnt = c.key === "all" ? state.products.length : state.products.filter((p) => p.category === c.key).length;
+      return `<button type="button" class="pill" data-cf="${c.key}" aria-pressed="${state.catFilter === c.key}">${esc(c.label)} (${cnt})</button>`;
+    }).join("");
+    pillsWrap.querySelectorAll(".pill").forEach((b) => {
+      b.addEventListener("click", () => { state.catFilter = b.dataset.cf; renderCatalog(); });
+    });
+
+    const q = state.search.trim().toLowerCase();
+    const list = state.products.filter((p) => {
+      if (state.catFilter !== "all" && p.category !== state.catFilter) return false;
+      if (state.stockFilter !== "all" && p.stock !== state.stockFilter) return false;
+      if (q) {
+        const hay = `${p.nameEn} ${p.nameHi} ${p.activeEn} ${p.spec} ${p.id}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const tbody = document.getElementById("catalog-tbody");
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="5" class="empty-row">No formulations match the current filter.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = list.map((p) => {
+      const firstV = p.variants[0] || { packType: "bottle", label: "—", mrp: 0 };
+      const mrpMin = Math.min(...p.variants.map((v) => Number(v.mrp || 0)));
+      const mrpMax = Math.max(...p.variants.map((v) => Number(v.mrp || 0)));
+      const mrpTxt = mrpMin === mrpMax ? formatINR(mrpMin) : `${formatINR(mrpMin)} – ${formatINR(mrpMax)}`;
+      const cropsHtml = (p.crops || []).map((c) => `<span class="mini-chip">${esc(c.charAt(0).toUpperCase() + c.slice(1))}</span>`).join("");
+      return `<tr>
+        <td class="cell-primary">
+          <div class="sku-cell">
+            <div class="pack-thumb">${packMiniSvg(firstV.packType, catCap(p.category))}</div>
+            <div style="min-width:0;">
+              <p class="sku-title">${esc(p.nameEn)}</p>
+              <p class="sku-hi">${esc(p.nameHi)}</p>
+              <p class="sku-spec">${esc(p.spec)}${p.specPdfName ? ` · PDF: ${esc(p.specPdfName)}` : ""}</p>
+            </div>
+          </div>
+        </td>
+        <td data-label="Category & crops">
+          <div style="display:flex; flex-direction:column; gap:5px;">
+            <span style="font-weight:500; font-size:12.5px;">${esc(catLabel(p.category))}</span>
+            <div class="chip-row">${cropsHtml}</div>
+          </div>
+        </td>
+        <td data-label="Variants & MRP">
+          <div class="tabular">
+            <div style="font-weight:600;">${esc(mrpTxt)}</div>
+            <div style="font-size:12px; color:var(--muted);">${p.variants.length} pack${p.variants.length === 1 ? "" : "s"} · MOQ from ${Math.min(...p.variants.map((v) => Number(v.moq || 0)))}</div>
+          </div>
+        </td>
+        <td data-label="Stock">
+          <select class="stock-select" data-quick-stock="${esc(p.id)}" aria-label="Stock status for ${esc(p.nameEn)}" ${isAdmin ? "" : "disabled"}>
+            ${Object.entries(STOCK_META).map(([k, m]) => `<option value="${k}" ${p.stock === k ? "selected" : ""}>${esc(m.label)}</option>`).join("")}
+          </select>
+        </td>
+        <td class="cell-action" style="text-align:right;">
+          <button type="button" class="btn btn-outline btn-sm" data-edit-prod="${esc(p.id)}">${isAdmin ? "Edit" : "View"}</button>
+        </td>
+      </tr>`;
+    }).join("");
+
+    tbody.querySelectorAll("[data-quick-stock]").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        if (state.role !== "ADMIN") return;
+        const p = state.products.find((x) => x.id === sel.dataset.quickStock);
+        if (!p) return;
+        p.stock = sel.value;
+        writeJson(KEYS.products, state.products);
+        renderChrome();
+        toast(`${p.nameEn} set to ${STOCK_META[p.stock].label}`);
+      });
+    });
+    tbody.querySelectorAll("[data-edit-prod]").forEach((btn) => {
+      btn.addEventListener("click", () => openProductDrawer(btn.dataset.editProd));
+    });
+  }
+
+  /* ---------------- View 2: Bulk Quotes ---------------- */
+  function renderQuotes() {
+    const quotes = allQuotes();
+    const pillsWrap = document.getElementById("quote-status-pills");
+    const statuses = [["all", "All"], ...Object.entries(Q_STATUS).map(([k, m]) => [k, m.label])];
+    pillsWrap.innerHTML = statuses.map(([k, label]) => {
+      const cnt = k === "all" ? quotes.length : quotes.filter((x) => x.status === k).length;
+      return `<button type="button" class="pill" data-qs="${k}" aria-pressed="${state.quoteStatus === k}">${esc(label)} (${cnt})</button>`;
+    }).join("");
+    pillsWrap.querySelectorAll(".pill").forEach((b) => {
+      b.addEventListener("click", () => { state.quoteStatus = b.dataset.qs; renderQuotes(); });
+    });
+
+    const q = state.search.trim().toLowerCase();
+    const list = quotes.filter((rec) => {
+      if (state.quoteStatus !== "all" && rec.status !== state.quoteStatus) return false;
+      if (q) {
+        const hay = `${rec.refId} ${rec.firm} ${rec.name} ${rec.phone} ${rec.district} ${rec.tehsil}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    document.getElementById("quote-list-count").textContent = `${list.length} of ${quotes.length} shown`;
+
+    const tbody = document.getElementById("quotes-tbody");
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="empty-row">No bulk quote inquiries match this filter.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = list.map((rec) => {
+      const st = Q_STATUS[rec.status] || Q_STATUS.NEW;
+      const summaryHtml = rec.totalCases
+        ? `<div style="white-space:nowrap;">${rec.totalCases} case${rec.totalCases === 1 ? "" : "s"}</div><div style="font-size:12px; color:var(--muted); white-space:nowrap;">${formatINR(rec.totalMrp || 0)}</div>`
+        : `<span style="color:var(--muted);">See draft message</span>`;
+      const srcBadge = rec.source === "public" ? `<span class="mini-chip is-live">Public site</span>` : "";
+      return `<tr>
+        <td class="cell-primary">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span class="mono" style="font-weight:600; color:var(--ink);">${esc(rec.refId)}</span>
+            ${srcBadge}
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">${esc(formatDate(rec.createdAt))}</div>
+        </td>
+        <td data-label="Firm & contact">
+          <div>
+            <div style="font-weight:600;">${esc(rec.firm)}</div>
+            <div class="tabular" style="font-size:12px; color:var(--muted);">${esc(rec.name)} · ${esc(rec.phone)}</div>
+          </div>
+        </td>
+        <td data-label="District">${esc(rec.tehsil)}, ${esc(rec.district)}</td>
+        <td data-label="Order" class="tabular" style="font-weight:500;"><div>${summaryHtml}</div></td>
+        <td data-label="Status"><span class="st-badge ${st.cls}"><span class="st-dot"></span>${esc(st.label)}</span></td>
+        <td class="cell-action" style="text-align:right;">
+          <button type="button" class="btn btn-outline btn-sm" data-open-quote="${esc(rec.refId)}">Manage</button>
+        </td>
+      </tr>`;
+    }).join("");
+
+    tbody.querySelectorAll("[data-open-quote]").forEach((btn) => {
+      btn.addEventListener("click", () => openQuoteDrawer(btn.dataset.openQuote));
+    });
+  }
+
+  /* ---------------- View 3: Dealer Applications ---------------- */
+  function renderDealers() {
+    const dealers = allDealers();
+    const pillsWrap = document.getElementById("dealer-status-pills");
+    const statuses = [["all", "All"], ...Object.entries(D_STATUS).map(([k, m]) => [k, m.label])];
+    pillsWrap.innerHTML = statuses.map(([k, label]) => {
+      const cnt = k === "all" ? dealers.length : dealers.filter((x) => x.status === k).length;
+      return `<button type="button" class="pill" data-ds="${k}" aria-pressed="${state.dealerStatus === k}">${esc(label)} (${cnt})</button>`;
+    }).join("");
+    pillsWrap.querySelectorAll(".pill").forEach((b) => {
+      b.addEventListener("click", () => { state.dealerStatus = b.dataset.ds; renderDealers(); });
+    });
+
+    const dSel = document.getElementById("dealer-district-filter");
+    dSel.innerHTML = `<option value="all">All MP districts</option>` + DISTRICTS.map((d) => `<option value="${esc(d)}" ${state.dealerDistrict === d ? "selected" : ""}>${esc(d)}</option>`).join("");
+
+    const q = state.search.trim().toLowerCase();
+    const list = dealers.filter((rec) => {
+      if (state.dealerStatus !== "all" && rec.status !== state.dealerStatus) return false;
+      if (state.dealerDistrict !== "all" && rec.district !== state.dealerDistrict) return false;
+      if (q) {
+        const hay = `${rec.refId} ${rec.firm} ${rec.owner} ${rec.phone} ${rec.district} ${rec.tehsil} ${rec.license || ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const tbody = document.getElementById("dealers-tbody");
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="6" class="empty-row">No dealer applications match this filter.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = list.map((rec) => {
+      const st = D_STATUS[rec.status] || D_STATUS.NEW;
+      const srcBadge = rec.source === "public" ? `<span class="mini-chip is-live">Public site</span>` : "";
+      const linesTxt = (rec.pickedLines && rec.pickedLines.length) ? rec.pickedLines.join(", ") : "All lines";
+      return `<tr>
+        <td class="cell-primary">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span class="mono" style="font-weight:600; color:var(--ink);">${esc(rec.refId)}</span>
+            ${srcBadge}
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin-top:2px;">${esc(formatDate(rec.createdAt))}</div>
+        </td>
+        <td data-label="Firm & proprietor">
+          <div>
+            <div style="font-weight:600;">${esc(rec.firm)}</div>
+            <div style="font-size:12px; color:var(--muted);">${esc(rec.owner)} · ${esc(rec.typeLabel || "Dealer")}</div>
+          </div>
+        </td>
+        <td data-label="Location">${esc(rec.tehsil)}, ${esc(rec.district)}</td>
+        <td data-label="Lines & license">
+          <div>
+            <div style="font-size:12.5px;">${esc(linesTxt)}</div>
+            <div class="mono" style="font-size:11px; color:var(--muted);">${rec.license ? esc(rec.license) : "License pending"}</div>
+          </div>
+        </td>
+        <td data-label="Status"><span class="st-badge ${st.cls}"><span class="st-dot"></span>${esc(st.label)}</span></td>
+        <td class="cell-action" style="text-align:right;">
+          <button type="button" class="btn btn-outline btn-sm" data-open-dealer="${esc(rec.refId)}">Review</button>
+        </td>
+      </tr>`;
+    }).join("");
+
+    tbody.querySelectorAll("[data-open-dealer]").forEach((btn) => {
+      btn.addEventListener("click", () => openDealerDrawer(btn.dataset.openDealer));
+    });
+  }
+
+  /* ---------------- View 4: Business Settings ---------------- */
+  function renderSettings() {
+    const isAdmin = state.role === "ADMIN";
+    const s = state.settings;
+    document.getElementById("set-wa").value = s.whatsappNumber;
+    document.getElementById("set-call").value = s.callNumber;
+    document.getElementById("set-hours-en").value = s.hoursEn;
+    document.getElementById("set-hours-hi").value = s.hoursHi;
+    document.getElementById("set-addr-en").value = s.addressEn;
+    document.getElementById("set-addr-hi").value = s.addressHi;
+    document.getElementById("set-banner-on").checked = !!s.bannerEnabled;
+    document.getElementById("set-banner-en").value = s.bannerEn;
+    document.getElementById("set-banner-hi").value = s.bannerHi;
+    document.getElementById("settings-banner-preview-text").textContent = s.bannerEn || "Announcement banner text";
+
+    document.querySelectorAll("#settings-form input, #settings-form textarea").forEach((el) => {
+      el.disabled = !isAdmin;
+    });
+    document.getElementById("btn-save-settings").disabled = !isAdmin;
+  }
+
+  function saveSettingsFromForm() {
+    if (state.role !== "ADMIN") return;
+    state.settings = {
+      whatsappNumber: document.getElementById("set-wa").value.replace(/\D/g, "") || "919826000000",
+      callNumber: document.getElementById("set-call").value.trim() || "+91 98260 00000",
+      hoursEn: document.getElementById("set-hours-en").value.trim(),
+      hoursHi: document.getElementById("set-hours-hi").value.trim(),
+      addressEn: document.getElementById("set-addr-en").value.trim(),
+      addressHi: document.getElementById("set-addr-hi").value.trim(),
+      bannerEnabled: document.getElementById("set-banner-on").checked,
+      bannerEn: document.getElementById("set-banner-en").value.trim(),
+      bannerHi: document.getElementById("set-banner-hi").value.trim(),
+    };
+    writeJson(KEYS.settings, state.settings);
+    renderChrome();
+    toast("Settings saved — live on public preview");
+  }
+
+  /* ---------------- Drawer Plumbing ---------------- */
+  let openDrawerEl = null;
+  function showDrawer(id) {
+    closeDrawers();
+    openDrawerEl = document.getElementById(id);
+    if (!openDrawerEl) return;
+    document.getElementById("drawer-backdrop").classList.add("is-open");
+    openDrawerEl.classList.add("is-open");
+    openDrawerEl.setAttribute("aria-hidden", "false");
+  }
+  function closeDrawers() {
+    document.getElementById("drawer-backdrop").classList.remove("is-open");
+    document.querySelectorAll(".drawer.is-open").forEach((d) => {
+      d.classList.remove("is-open");
+      d.setAttribute("aria-hidden", "true");
+    });
+    openDrawerEl = null;
+  }
+
+  /* ---------------- Product Editor Drawer ---------------- */
+  function renderVariantRows() {
+    const isAdmin = state.role === "ADMIN";
+    const wrap = document.getElementById("pf-variants-wrap");
+    wrap.innerHTML = state.activeVariantRows.map((v, i) => `
+      <div class="variant-row-edit" data-vidx="${i}">
+        <div class="field">
+          <label>Pack label</label>
+          <input class="input" data-vf="label" value="${esc(v.label)}" ${isAdmin ? "" : "disabled"} placeholder="500 ml" required>
+        </div>
+        <div class="field">
+          <label>Geometry</label>
+          <select class="select" data-vf="packType" ${isAdmin ? "" : "disabled"}>
+            ${["bottle", "can", "bucket", "pouch", "bag"].map((pt) => `<option value="${pt}" ${v.packType === pt ? "selected" : ""}>${pt}</option>`).join("")}
+          </select>
+        </div>
+        <div class="field">
+          <label>MRP (₹)</label>
+          <input class="input tabular" type="number" min="1" data-vf="mrp" value="${esc(v.mrp)}" ${isAdmin ? "" : "disabled"} required>
+        </div>
+        <div class="field">
+          <label>Case MOQ</label>
+          <input class="input tabular" type="number" min="1" data-vf="moq" value="${esc(v.moq)}" ${isAdmin ? "" : "disabled"} required>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm" data-del-var="${i}" ${(isAdmin && state.activeVariantRows.length > 1) ? "" : "disabled"} style="height:38px;">Remove</button>
+      </div>
+    `).join("");
+
+    wrap.querySelectorAll("[data-vf]").forEach((el) => {
+      el.addEventListener("input", () => {
+        const idx = Number(el.closest("[data-vidx]").dataset.vidx);
+        const f = el.dataset.vf;
+        state.activeVariantRows[idx][f] = (f === "mrp" || f === "moq") ? Number(el.value || 0) : el.value;
+      });
+    });
+    wrap.querySelectorAll("[data-del-var]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.activeVariantRows.splice(Number(btn.dataset.delVar), 1);
+        renderVariantRows();
+      });
+    });
+  }
+
+  function openProductDrawer(productId) {
+    const isAdmin = state.role === "ADMIN";
+    const existing = productId ? state.products.find((p) => p.id === productId) : null;
+    state.activeProductId = existing ? existing.id : null;
+    state.activePdfName = existing?.specPdfName || "";
+
+    document.getElementById("pd-title").textContent = existing ? (isAdmin ? "Edit formulation" : "View formulation") : "Add formulation";
+    document.getElementById("pd-sub").textContent = existing ? `ID: ${existing.id} · Syncs to public site` : "Creates a new bilingual SKU in catalog";
+
+    document.getElementById("pf-name-en").value = existing ? existing.nameEn : "";
+    document.getElementById("pf-name-hi").value = existing ? existing.nameHi : "";
+    document.getElementById("pf-active-en").value = existing ? existing.activeEn : "";
+    document.getElementById("pf-active-hi").value = existing ? existing.activeHi : "";
+    document.getElementById("pf-cat").value = existing ? existing.category : "bio-fert";
+    document.getElementById("pf-stock").value = existing ? existing.stock : "in";
+    document.getElementById("pf-spec").value = existing ? existing.spec : "FCO 1985";
+    document.getElementById("pf-pdf").value = "";
+    document.getElementById("pf-pdf-name").textContent = state.activePdfName ? `Attached: ${state.activePdfName}` : "No PDF attached";
+
+    const cropsWrap = document.getElementById("pf-crops-wrap");
+    cropsWrap.innerHTML = CROPS.map((cr) => {
+      const has = existing ? (existing.crops || []).includes(cr.key) : cr.key === "soybean";
+      const d = existing?.dosages?.find((x) => x.crop === cr.key);
+      return `<div class="crop-dosage-item" data-crop-row="${cr.key}">
+        <label class="check-row"><input type="checkbox" data-crop-on="${cr.key}" ${has ? "checked" : ""} ${isAdmin ? "" : "disabled"}><span>${esc(cr.label)}</span></label>
+        <input class="input" style="height:32px;" data-dose-en="${cr.key}" value="${esc(d?.en || "")}" placeholder="250 ml / acre" ${isAdmin ? "" : "disabled"}>
+        <input class="input" style="height:32px;" data-dose-hi="${cr.key}" value="${esc(d?.hi || "")}" placeholder="250 मि.ली. / एकड़" ${isAdmin ? "" : "disabled"}>
+      </div>`;
+    }).join("");
+
+    state.activeVariantRows = existing
+      ? deepClone(existing.variants)
+      : [{ id: "1l", label: "1 L", short: "1L", mrp: 600, moq: 12, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" }];
+    renderVariantRows();
+
+    document.querySelectorAll("#product-form input, #product-form select").forEach((el) => {
+      el.disabled = !isAdmin;
+    });
+    document.getElementById("btn-add-variant").disabled = !isAdmin;
+    document.getElementById("btn-save-product").disabled = !isAdmin;
+    document.getElementById("btn-archive-product").hidden = !existing || !isAdmin || existing.stock === "archived";
+
+    showDrawer("product-drawer");
+  }
+
+  /* ---------------- Quote Detail Drawer ---------------- */
+  function openQuoteDrawer(refId) {
+    const rec = allQuotes().find((q) => q.refId === refId);
+    if (!rec) return;
+    state.activeQuoteRef = refId;
+    document.getElementById("qd-title").textContent = rec.refId;
+    document.getElementById("qd-sub").textContent = `${rec.firm} · ${formatDate(rec.createdAt)}`;
+
+    const itemsHtml = (rec.items && rec.items.length)
+      ? `<div class="detail-block">
+          <table class="items-table">
+            <thead><tr><th>SKU</th><th class="num-r">Cases</th><th class="num-r">Indicative MRP</th></tr></thead>
+            <tbody>
+              ${rec.items.map((it) => `<tr><td>${esc(it.nameEn)}<br><span style="color:var(--muted);font-size:11.5px;">${esc(it.variantLabel)} · ${it.units} units</span></td><td class="num-r">${it.cases}</td><td class="num-r">${formatINR(it.mrpSub)}</td></tr>`).join("")}
+            </tbody>
+          </table>
+          <div style="display:flex; justify-content:space-between; padding-top:8px; font-weight:600;" class="tabular">
+            <span>Total (${rec.totalCases} case${rec.totalCases === 1 ? "" : "s"})</span><span>${formatINR(rec.totalMrp)}</span>
+          </div>
+        </div>`
+      : `<div class="detail-block"><pre class="draft-pre">${esc(rec.message || "No line-item breakdown attached.")}</pre></div>`;
+
+    const body = document.getElementById("quote-drawer-body");
+    body.innerHTML = `
+      <div class="detail-block detail-kv">
+        <div><span class="detail-k">Firm / Kendra</span><span class="detail-v">${esc(rec.firm)}</span></div>
+        <div><span class="detail-k">Contact</span><span class="detail-v tabular">${esc(rec.name)} · ${esc(rec.phone)}</span></div>
+        <div><span class="detail-k">District / Tehsil</span><span class="detail-v">${esc(rec.tehsil)}, ${esc(rec.district)}, MP</span></div>
+        <div><span class="detail-k">Source</span><span class="detail-v">${rec.source === "public" ? "Public website submission" : "Sample seed record"}</span></div>
+      </div>
+      ${itemsHtml}
+      ${rec.notes ? `<div class="detail-block"><span class="detail-k">Buyer notes</span><span class="detail-v">${esc(rec.notes)}</span></div>` : ""}
+      <div class="field">
+        <span class="field-label">Workflow status</span>
+        <div class="workflow-row" id="qd-status-row">
+          ${Object.entries(Q_STATUS).map(([k, m]) => `<button type="button" class="wf-btn" data-qwf="${k}" aria-pressed="${rec.status === k}">${esc(m.label)}</button>`).join("")}
+        </div>
+      </div>
+      <div class="field">
+        <label for="qd-internal-notes">Internal staff notes</label>
+        <textarea id="qd-internal-notes" class="textarea" placeholder="Add rate discount offered, transport timeline, or follow-up reminder">${esc(rec.internalNotes || "")}</textarea>
+      </div>
+    `;
+    let pendingStatus = rec.status;
+    body.querySelectorAll("[data-qwf]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pendingStatus = btn.dataset.qwf;
+        body.querySelectorAll("[data-qwf]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.qwf === pendingStatus)));
+      });
+    });
+
+    const waPhone = String(rec.phone || "").replace(/\D/g, "");
+    const targetWa = waPhone.length === 10 ? `91${waPhone}` : state.settings.whatsappNumber;
+    const replyMsg = `Hello ${rec.name} (${rec.firm}), regarding RealAgriProducts Bulk Quote Ref: ${rec.refId}. Net wholesale dealer rates are ready to share.`;
+    document.getElementById("qd-wa-link").href = `https://wa.me/${targetWa}?text=${encodeURIComponent(replyMsg)}`;
+
+    document.getElementById("btn-save-quote-notes").onclick = () => {
+      const notes = document.getElementById("qd-internal-notes").value.trim();
+      persistQuoteUpdate(refId, { status: pendingStatus, internalNotes: notes });
+      renderChrome();
+      renderQuotes();
+      closeDrawers();
+      toast(`${refId} updated to ${Q_STATUS[pendingStatus].label}`);
+    };
+    showDrawer("quote-drawer");
+  }
+
+  /* ---------------- Dealer Review Drawer ---------------- */
+  function openDealerDrawer(refId) {
+    const rec = allDealers().find((d) => d.refId === refId);
+    if (!rec) return;
+    state.activeDealerRef = refId;
+    document.getElementById("dd-title").textContent = rec.refId;
+    document.getElementById("dd-sub").textContent = `${rec.firm} · ${rec.district}, MP`;
+
+    const body = document.getElementById("dealer-drawer-body");
+    body.innerHTML = `
+      <div class="detail-block detail-kv">
+        <div><span class="detail-k">Firm / Agro-kendra</span><span class="detail-v">${esc(rec.firm)}</span></div>
+        <div><span class="detail-k">Proprietor</span><span class="detail-v">${esc(rec.owner)}</span></div>
+        <div><span class="detail-k">Phone / WhatsApp</span><span class="detail-v tabular">${esc(rec.phone)}</span></div>
+        <div><span class="detail-k">Business type</span><span class="detail-v">${esc(rec.typeLabel || "Dealer")}</span></div>
+        <div><span class="detail-k">Location</span><span class="detail-v">${esc(rec.tehsil)}, ${esc(rec.district)}, MP</span></div>
+        <div><span class="detail-k">GSTIN / Trade license</span><span class="detail-v mono">${rec.license ? esc(rec.license) : "Not provided yet"}</span></div>
+      </div>
+      <div class="detail-block">
+        <span class="detail-k">Interested product lines</span>
+        <div class="chip-row" style="margin-top:6px;">
+          ${(rec.pickedLines && rec.pickedLines.length ? rec.pickedLines : ["All lines"]).map((l) => `<span class="mini-chip">${esc(l)}</span>`).join("")}
+        </div>
+      </div>
+      <div class="field">
+        <span class="field-label">Onboarding status</span>
+        <div class="workflow-row" id="dd-status-row">
+          ${Object.entries(D_STATUS).map(([k, m]) => `<button type="button" class="wf-btn" data-dwf="${k}" aria-pressed="${rec.status === k}">${esc(m.label)}</button>`).join("")}
+        </div>
+      </div>
+      <div class="field">
+        <label for="dd-internal-notes">Internal onboarding notes</label>
+        <textarea id="dd-internal-notes" class="textarea" placeholder="License verification status, territory exclusivity notes, follow-up date">${esc(rec.internalNotes || "")}</textarea>
+      </div>
+    `;
+    let pendingStatus = rec.status;
+    body.querySelectorAll("[data-dwf]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        pendingStatus = btn.dataset.dwf;
+        body.querySelectorAll("[data-dwf]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.dwf === pendingStatus)));
+      });
+    });
+
+    const waPhone = String(rec.phone || "").replace(/\D/g, "");
+    const targetWa = waPhone.length === 10 ? `91${waPhone}` : state.settings.whatsappNumber;
+    const replyMsg = `Hello ${rec.owner} (${rec.firm}), regarding RealAgriProducts Dealer Application Ref: ${rec.refId}. Please share your trade license/GSTIN copy for verification.`;
+    document.getElementById("dd-wa-link").href = `https://wa.me/${targetWa}?text=${encodeURIComponent(replyMsg)}`;
+
+    document.getElementById("btn-save-dealer-notes").onclick = () => {
+      const notes = document.getElementById("dd-internal-notes").value.trim();
+      persistDealerUpdate(refId, { status: pendingStatus, internalNotes: notes });
+      renderChrome();
+      renderDealers();
+      closeDrawers();
+      toast(`${refId} updated to ${D_STATUS[pendingStatus].label}`);
+    };
+    showDrawer("dealer-drawer");
+  }
+
+  /* ---------------- View Switcher & Events ---------------- */
+  function renderActiveView() {
+    renderChrome();
+    if (state.view === "catalog") renderCatalog();
+    else if (state.view === "quotes") renderQuotes();
+    else if (state.view === "dealers") renderDealers();
+    else renderSettings();
+  }
+
+  function closeSidebar() {
+    document.getElementById("sidebar").classList.remove("is-open");
+    document.getElementById("sidebar-backdrop").classList.remove("is-open");
+  }
+
+  document.getElementById("btn-menu-toggle").addEventListener("click", () => {
+    document.getElementById("sidebar").classList.add("is-open");
+    document.getElementById("sidebar-backdrop").classList.add("is-open");
+  });
+  document.getElementById("btn-sb-close").addEventListener("click", closeSidebar);
+  document.getElementById("sidebar-backdrop").addEventListener("click", closeSidebar);
+
+  document.querySelectorAll(".sb-link[data-nav]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.view = btn.dataset.nav;
+      closeSidebar();
+      renderActiveView();
+    });
+  });
+
+  document.querySelectorAll("[data-role]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.role = btn.dataset.role;
+      try { localStorage.setItem(KEYS.role, state.role); } catch {}
+      renderActiveView();
+      toast(`Switched preview role to ${state.role}`);
+    });
+  });
+
+  document.getElementById("admin-search").addEventListener("input", (e) => {
+    state.search = e.target.value;
+    if (state.view === "catalog") renderCatalog();
+    else if (state.view === "quotes") renderQuotes();
+    else if (state.view === "dealers") renderDealers();
+  });
+
+  document.getElementById("cat-stock-filter").addEventListener("change", (e) => {
+    state.stockFilter = e.target.value;
+    renderCatalog();
+  });
+  document.getElementById("dealer-district-filter").addEventListener("change", (e) => {
+    state.dealerDistrict = e.target.value;
+    renderDealers();
+  });
+  document.getElementById("btn-reset-catalog").addEventListener("click", () => {
+    if (state.role !== "ADMIN") { toast("Switch to ADMIN role to reset catalog defaults"); return; }
+    state.products = deepClone(DEFAULT_PRODUCTS);
+    state.catFilter = "all";
+    state.stockFilter = "all";
+    writeJson(KEYS.products, state.products);
+    renderActiveView();
+    toast("Catalog reset to 8 default MP formulations");
+  });
+
+  document.getElementById("btn-topbar-action").addEventListener("click", () => {
+    if (state.view === "catalog") {
+      if (state.role === "ADMIN") openProductDrawer(null);
+    } else if (state.view === "quotes") {
+      const rows = allQuotes().map((r) => [r.refId, formatDate(r.createdAt), r.firm, r.name, r.phone, r.district, r.tehsil, r.totalCases || "", r.totalMrp || "", r.status, r.internalNotes || ""]);
+      downloadCsv("realagri_quotes.csv", ["Ref ID", "Date", "Firm", "Contact", "Phone", "District", "Tehsil", "Cases", "Indicative MRP", "Status", "Internal Notes"], rows);
+    } else if (state.view === "dealers") {
+      const rows = allDealers().map((r) => [r.refId, formatDate(r.createdAt), r.firm, r.owner, r.phone, r.typeLabel || "", r.district, r.tehsil, (r.pickedLines || []).join("; "), r.license || "", r.status, r.internalNotes || ""]);
+      downloadCsv("realagri_dealers.csv", ["Ref ID", "Date", "Firm", "Proprietor", "Phone", "Type", "District", "Tehsil", "Product Lines", "License/GSTIN", "Status", "Internal Notes"], rows);
+    } else {
+      saveSettingsFromForm();
+    }
+  });
+
+  document.getElementById("settings-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    saveSettingsFromForm();
+  });
+  document.getElementById("set-banner-en").addEventListener("input", (e) => {
+    document.getElementById("settings-banner-preview-text").textContent = e.target.value || "Announcement banner text";
+  });
+
+  document.getElementById("pf-pdf").addEventListener("change", (e) => {
+    const f = e.target.files?.[0];
+    state.activePdfName = f ? f.name : "";
+    document.getElementById("pf-pdf-name").textContent = state.activePdfName ? `Attached: ${state.activePdfName}` : "No PDF attached";
+  });
+
+  document.getElementById("btn-add-variant").addEventListener("click", () => {
+    state.activeVariantRows.push({ id: `v${Date.now()}`, label: "1 L", short: "1L", mrp: 650, moq: 12, packType: "bottle", unitEn: "pcs / case", unitHi: "पीस / केस" });
+    renderVariantRows();
+  });
+
+  document.getElementById("product-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (state.role !== "ADMIN") return;
+    const crops = [];
+    const dosages = [];
+    CROPS.forEach((cr) => {
+      const on = document.querySelector(`[data-crop-on="${cr.key}"]`).checked;
+      if (on) {
+        crops.push(cr.key);
+        const en = document.querySelector(`[data-dose-en="${cr.key}"]`).value.trim() || "250 ml / acre";
+        const hi = document.querySelector(`[data-dose-hi="${cr.key}"]`).value.trim() || en;
+        dosages.push({ crop: cr.key, en, hi });
+      }
+    });
+    const variants = state.activeVariantRows.map((v, i) => ({
+      id: v.id || `var-${i + 1}`,
+      label: String(v.label || "1 L").trim(),
+      short: String(v.label || "1L").replace(/\s+/g, "").slice(0, 6),
+      mrp: Math.max(1, Number(v.mrp || 1)),
+      moq: Math.max(1, Number(v.moq || 1)),
+      packType: v.packType || "bottle",
+      unitEn: v.unitEn || "pcs / case",
+      unitHi: v.unitHi || "पीस / केस",
+    }));
+    const rec = {
+      id: state.activeProductId || `sku-${Date.now().toString(36)}`,
+      category: document.getElementById("pf-cat").value,
+      stock: document.getElementById("pf-stock").value,
+      nameEn: document.getElementById("pf-name-en").value.trim(),
+      nameHi: document.getElementById("pf-name-hi").value.trim(),
+      activeEn: document.getElementById("pf-active-en").value.trim(),
+      activeHi: document.getElementById("pf-active-hi").value.trim(),
+      spec: document.getElementById("pf-spec").value.trim(),
+      specPdfName: state.activePdfName || "",
+      crops: crops.length ? crops : ["soybean"],
+      dosages: dosages.length ? dosages : [{ crop: "soybean", en: "250 ml / acre", hi: "250 मि.ली. / एकड़" }],
+      variants,
+    };
+    const idx = state.products.findIndex((p) => p.id === rec.id);
+    if (idx >= 0) state.products[idx] = rec;
+    else state.products.unshift(rec);
+    writeJson(KEYS.products, state.products);
+    closeDrawers();
+    renderActiveView();
+    toast("Catalog updated — live on public preview");
+  });
+
+  document.getElementById("btn-archive-product").addEventListener("click", () => {
+    if (state.role !== "ADMIN" || !state.activeProductId) return;
+    const p = state.products.find((x) => x.id === state.activeProductId);
+    if (!p) return;
+    p.stock = "archived";
+    writeJson(KEYS.products, state.products);
+    closeDrawers();
+    renderActiveView();
+    toast(`${p.nameEn} archived from public catalog`);
+  });
+
+  document.querySelectorAll("[data-close-drawer]").forEach((b) => b.addEventListener("click", closeDrawers));
+  document.getElementById("drawer-backdrop").addEventListener("click", closeDrawers);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { closeDrawers(); closeSidebar(); }
+  });
+
+  /* Login / Lock Overlay */
+  document.getElementById("btn-lock-console").addEventListener("click", () => {
+    closeSidebar();
+    document.getElementById("login-role").value = state.role;
+    document.getElementById("login-overlay").hidden = false;
+  });
+  document.getElementById("login-form").addEventListener("submit", (e) => {
+    e.preventDefault();
+    state.role = document.getElementById("login-role").value === "STAFF" ? "STAFF" : "ADMIN";
+    try { localStorage.setItem(KEYS.role, state.role); } catch {}
+    document.getElementById("login-overlay").hidden = true;
+    renderActiveView();
+    toast(`Signed in as ${state.role}`);
+  });
+
+  /* Live cross-tab updates if public site submits in another Safari tab */
+  window.addEventListener("storage", () => { loadAll(); renderActiveView(); });
+
+  loadAll();
+  renderActiveView();
+})();
+</script>
+</body>
+</html>
